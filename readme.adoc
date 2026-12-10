@@ -148,11 +148,11 @@ with the brand fonts self-hosted from npm (`@fontsource`), so pages make no requ
 |site/src/ |Pages in AsciiDoc (`.adoc`, converted with Asciidoctor.js), like the booklets. Pages that list
 data (front page, news list, contacts) are Nunjucks (`.njk`). Markdown (`.md`) also works.
 |site/src/ajankohtaista/ |News, one file each, named `YYYY-MM-DD-<slug>.adoc` with `layout: layouts/post.njk`.
-|site/src/_data/site.js |Contact details, business ID and membership form link. Empty values are left out of the pages.
+|site/src/_data/site.js |Contact details, business ID, membership form and Signal group links. Empty values are left out of the pages.
 In AsciiDoc pages each value is an attribute: `email` is `{site-email}`, `membershipForm` is
 `{site-membership-form}`; an empty value is unset, so `ifdef::site-email[]` tests it.
 |site/src/assets/css/site.css |The website theme. Inline roles match the PDF theme (`[.cyan]#…#` and so on).
-|site/src/assets/img/ |Web images derived from `img/arjy-logo.png` by `site/scripts/make-images.py`.
+|site/src/assets/img/ |Web images derived from `img/arjy-logo.png` by `site/scripts/make-images.py`. `signal/` holds Signal's official logo, unmodified; see its `README.txt` for Signal's usage rules.
 |===
 
 The rules page includes the text of `booklets/saannot/saannot.adoc` between its `tag::saannot[]`

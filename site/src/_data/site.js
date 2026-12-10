@@ -13,5 +13,9 @@ export default {
   businessId: "",     // Y-tunnus
   registerNumber: "", // yhdistysrekisterinumero
   membershipForm: "", // link to the membership application form
-  social: [],         // e.g. [{ name: "Instagram", url: "https://…" }]
+  // Signal group invite link (Group settings → Group link), e.g. "https://signal.group/#…".
+  // Shown on the contacts page when set. Turn on "Approve new members" in the group:
+  // the link is public.
+  signalGroup: "place",
+  social: [{ name: "MPK-Pohjanmaa", url: "https://…" },{ name: "Ärjy Instagram", url: "https://…" },{ name: "MaaKK Instagram", url: "https://…" }],         // e.g. [{ name: "Instagram", url: "https://…" }]
 };

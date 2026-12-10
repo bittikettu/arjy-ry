@@ -29,6 +29,21 @@ description: Ärjy ry:n yhteystiedot.
 <p>Johtokunnan sähköpostiosoite julkaistaan tällä sivulla.</p>
 {%- endif %}
 
+{%- if site.signalGroup %}
+<h2>Signal-ryhmä</h2>
+<div class="signal">
+  {#- Official Signal logo, unmodified: see assets/img/signal/README.txt. #}
+  <img class="signal__logo" src="/assets/img/signal/Signal-Logo-White_on_Ultramarine.svg" width="56" height="56" alt="Signal">
+  <div class="signal__text">
+    <p>Yhdistyksen ajankohtaiset asiat ja keskustelut löytyvät Signal-ryhmästämme.
+      Asenna Signal-sovellus puhelimeesi ja liity ryhmään linkistä.</p>
+    <p><a class="button button--ghost" href="{{ site.signalGroup }}">Liity Signal-ryhmään</a></p>
+  </div>
+</div>
+<p class="trademark">Signal ja Signal-logo ovat Signal Technology Foundationin tavaramerkkejä.
+  Ärjy ry ei ole Signalin yhteistyökumppani.</p>
+{%- endif %}
+
 <h2>Johtokunta</h2>
 <p>Johtokunta hoitaa yhdistyksen asioita, hyväksyy uudet jäsenet ja vastaa yhteistyöstä.
   Vuosikokous valitsee johtokunnan vuosittain helmi–maaliskuussa.</p>

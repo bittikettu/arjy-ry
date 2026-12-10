@@ -270,6 +270,14 @@ p { margin: 0; }
 .facts dd { margin: 0; }
 @media (max-width: 36rem) { .facts { grid-template-columns: 1fr; gap: 0.15rem; } .facts dd + dt { margin-top: 0.8rem; } }
 
+/* Signal group. Signal's guidelines: official logo unaltered (no rounding or recolouring),
+   at least 26 px, clear space of half the logo size (56 px logo: 28 px) around it. */
+.signal { display: flex; align-items: flex-start; gap: 1.5rem; margin-top: 1rem; }
+.signal__logo { flex: none; width: 56px; height: 56px; margin: 28px; margin-left: 0; }
+.signal__text { display: grid; gap: 1rem; justify-items: start; padding-top: 28px; }
+.prose .trademark { margin-top: 0.5rem; font-size: 0.8rem; color: var(--muted); }
+@media (max-width: 36rem) { .signal { flex-direction: column; gap: 0; } .signal__text { padding-top: 0; } }
+
 /* Asciidoctor output (säännöt) */
 .prose .sect2 h3 { color: var(--cyan); font-family: var(--font-mono); font-size: 1rem; letter-spacing: 0; }
 .prose .anchor { float: left; margin-left: -1.1em; width: 1.1em; text-decoration: none; opacity: 0; }

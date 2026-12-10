@@ -2,9 +2,12 @@
 // loop over data (front page, news list, contacts) are Nunjucks (.njk). Markdown also works.
 // AsciiDoc is converted with Asciidoctor.js, so a page can include the same sources
 // as the PDF booklets (see src/saannot/index.adoc).
+import fs from "node:fs/promises";
 import path from "node:path";
 import { convert } from "@asciidoctor/core";
 import { HtmlBasePlugin } from "@11ty/eleventy";
+
+const BOOKLETS = ["saannot.pdf", "graafinen-ohjeisto.pdf"];
 
 const FONTS = {
   "inter": ["400-normal", "400-italic", "600-normal", "700-normal"],
@@ -28,9 +31,17 @@ export default function (eleventyConfig) {
     }
   }
   // Booklet PDFs rendered by create-book-pdf.sh (../build) are published under /julkaisut/.
-  // Only booklets: meeting minutes are not published on the website.
-  eleventyConfig.addPassthroughCopy({ "../build/saannot.pdf": "julkaisut/saannot.pdf" });
-  eleventyConfig.addPassthroughCopy({ "../build/graafinen-ohjeisto.pdf": "julkaisut/graafinen-ohjeisto.pdf" });
+  // Only booklets: meeting minutes are not published on the website. Copied after the build
+  // rather than as passthrough: a passthrough source outside site/ moves the dev server's
+  // watch root, and then changes to src/_data/ are not picked up.
+  eleventyConfig.on("eleventy.after", async ({ directories }) => {
+    const target = path.join(directories.output, "julkaisut");
+    await fs.mkdir(target, { recursive: true });
+    for (const name of BOOKLETS) {
+      await fs.copyFile(path.join("..", "build", name), path.join(target, name))
+        .catch((error) => { if (error.code !== "ENOENT") throw error; });
+    }
+  });
 
   // Facts from src/_data/site.js as AsciiDoc attributes: {site-email}, ifdef::site-email[] …
   // Empty values are left unset, so ifdef/ifndef can test them.
