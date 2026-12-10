@@ -47,7 +47,7 @@ endif::[]
 == 4. Henkilötietojen käsittelyn tarkoitus ja oikeusperuste
 
 Käsittelemme henkilötietoja jäsenyyden hoitamiseen, jäsenmaksujen laskutukseen, jäsenviestintään
-sekä yhdistyksen toiminnan, koulutusten ja tapahtumien järjestämiseen. Valtuuskunnan jäsenten
+sekä yhdistyksen toiminnan ja tapahtumien järjestämiseen. Valtuuskunnan jäsenten
 tietoja käsittelemme valtuuskunnan työskentelyä varten.
 
 Käsittelyn oikeusperusteet EU:n yleisen tietosuoja-asetuksen mukaan:
@@ -64,10 +64,10 @@ Rekisteriin voidaan tallentaa seuraavat tiedot:
 
 * *Lakisääteiset tiedot:* täydellinen nimi ja kotipaikka (kunta).
 * *Yhteystiedot:* sähköpostiosoite, puhelinnumero ja postiosoite.
-* *Jäsenyystiedot:* jäsenlaji (varsinainen jäsen, nuorisojäsen, kannattaja- tai lahjoittajajäsen,
+* *Jäsenyystiedot:* jäsenlaji (varsinainen jäsen, kannattaja- tai lahjoittajajäsen,
   kunniajäsen), liittymis- ja eroamispäivä sekä jäsenmaksujen maksutiedot.
-* *Jäsenyyden ehdot:* tieto Suomen kansalaisuudesta sekä nuorisojäseniltä syntymävuosi ja
-  tieto opiskelusta, palveluksesta tai vastaavasta elämäntilanteesta, koska säännöt edellyttävät niitä.
+* *Jäsenyyden ehdot:* tieto Suomen kansalaisuudesta ja siitä, että hakija on täyttänyt 18 vuotta,
+  koska säännöt edellyttävät niitä.
 * *Yhteisöjäsenet:* yrityksen tai yhteisön nimi, Y-tunnus ja yhteyshenkilön yhteystiedot.
 * *Valtuuskunnan jäsenet:* nimi, yhteystiedot sekä valtuuskuntajäsenyyden alkamis- ja päättymispäivä.
 
