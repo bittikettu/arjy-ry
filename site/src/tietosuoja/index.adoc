@@ -1,0 +1,11 @@
+---
+layout: layouts/page.njk
+title: Tietosuojaseloste
+lead: Näin Ärjy ry käsittelee jäsentensä ja sidosryhmiensä henkilötietoja. Sama teksti on ladattavissa PDF-kirjasena.
+description: Ärjy ry:n jäsen- ja sidosryhmärekisterin tietosuojaseloste (EU:n yleinen tietosuoja-asetus).
+pdf: /julkaisut/tietosuoja.pdf
+---
+
+// Single source: the text comes from the PDF booklet (booklets/tietosuoja/tietosuoja.adoc).
+// Link this page from the Membook joining form.
+include::../../../booklets/tietosuoja/tietosuoja.adoc[tag=tietosuoja]

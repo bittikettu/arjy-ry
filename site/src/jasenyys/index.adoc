@@ -7,6 +7,8 @@ description: Ärjy ry:n jäsenlajit, jäsenmaksu ja ohjeet jäseneksi liittymise
 
 ifdef::site-membership-form[]
 link:{site-membership-form}[Täytä jäsenhakemus,role=button]
+
+Hakemuksen tiedot tallennetaan jäsenrekisteriin. Lue ennen lähettämistä link:/tietosuoja/[tietosuojaseloste].
 endif::[]
 
 == Jäsenlajit

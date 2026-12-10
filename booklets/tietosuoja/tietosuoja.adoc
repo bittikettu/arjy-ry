@@ -1,0 +1,127 @@
+= Ärjy ry: Tietosuojaseloste
+Ärjy ry — Etelä-Pohjanmaa Support Squad
+:root: ../..
+include::{root}/header/booklet_header.adoc[]
+// Lyhyet luvut: ei sivunvaihtoa lukujen välissä.
+:pdf-theme: arjy-compact
+:toclevels: 1
+
+// The website (site/src/tietosuoja/index.adoc) includes the text between these tags.
+// Update :updated: when the text changes. Contact details come from header/yhteystiedot.adoc;
+// the include path is relative to this file, so it resolves from the website too.
+// tag::tietosuoja[]
+include::../../header/yhteystiedot.adoc[]
+:created: 10.12.2026
+:updated: 10.12.2026
+
+Laadittu {created}. Päivitetty {updated}.
+
+== 1. Rekisterinpitäjä
+
+[%hardbreaks]
+Ärjy ry, kotipaikka Seinäjoki
+ifdef::arjy-business-id[]
+Y-tunnus {arjy-business-id}
+endif::[]
+ifdef::arjy-address[]
+Osoite: {arjy-address}
+endif::[]
+ifdef::arjy-email[]
+Sähköposti: mailto:{arjy-email}[{arjy-email}]
+endif::[]
+
+== 2. Yhteyshenkilö rekisteriä koskevissa asioissa
+
+Rekisteriä koskevat asiat hoitaa yhdistyksen johtokunta.
+ifdef::arjy-email[]
+Ota yhteyttä sähköpostitse: mailto:{arjy-email}[{arjy-email}].
+endif::[]
+ifndef::arjy-email[]
+Ota yhteyttä johtokunnan puheenjohtajaan tai sihteeriin.
+endif::[]
+
+== 3. Rekisterin nimi
+
+Ärjy ry:n jäsen- ja sidosryhmärekisteri.
+
+== 4. Henkilötietojen käsittelyn tarkoitus ja oikeusperuste
+
+Käsittelemme henkilötietoja jäsenyyden hoitamiseen, jäsenmaksujen laskutukseen, jäsenviestintään
+sekä yhdistyksen toiminnan, koulutusten ja tapahtumien järjestämiseen. Valtuuskunnan jäsenten
+tietoja käsittelemme valtuuskunnan työskentelyä varten.
+
+Käsittelyn oikeusperusteet EU:n yleisen tietosuoja-asetuksen mukaan:
+
+* *Lakisääteinen velvoite:* yhdistyslain (503/1989) 11 §:n mukaan johtokunnan on pidettävä
+  luetteloa yhdistyksen jäsenistä.
+* *Sopimus ja oikeutettu etu:* jäsenyyteen liittyvä viestintä, jäsenmaksujen perintä,
+  valtuuskunnan työskentely ja yhdistyksen tarkoituksen toteuttaminen.
+* *Suostumus:* uutiskirjeiden ja tiedotteiden lähettäminen muille kuin jäsenille, kuten sidosryhmille.
+
+== 5. Rekisterin tietosisältö
+
+Rekisteriin voidaan tallentaa seuraavat tiedot:
+
+* *Lakisääteiset tiedot:* täydellinen nimi ja kotipaikka (kunta).
+* *Yhteystiedot:* sähköpostiosoite, puhelinnumero ja postiosoite.
+* *Jäsenyystiedot:* jäsenlaji (varsinainen jäsen, nuorisojäsen, kannattaja- tai lahjoittajajäsen,
+  kunniajäsen), liittymis- ja eroamispäivä sekä jäsenmaksujen maksutiedot.
+* *Jäsenyyden ehdot:* tieto Suomen kansalaisuudesta sekä nuorisojäseniltä syntymävuosi ja
+  tieto opiskelusta, palveluksesta tai vastaavasta elämäntilanteesta, koska säännöt edellyttävät niitä.
+* *Yhteisöjäsenet:* yrityksen tai yhteisön nimi, Y-tunnus ja yhteyshenkilön yhteystiedot.
+* *Valtuuskunnan jäsenet:* nimi, yhteystiedot sekä valtuuskuntajäsenyyden alkamis- ja päättymispäivä.
+
+== 6. Säännönmukaiset tietolähteet
+
+Saamme tiedot rekisteröidyltä itseltään: liittymisen yhteydessä Membookin liittymislomakkeella,
+sähköpostitse tai muulla tavoin, sekä myöhemmin rekisteröidyn omista päivityksistä.
+
+== 7. Tietojen käsittelijät, luovutukset ja siirrot EU:n tai ETA:n ulkopuolelle
+
+Jäsenrekisteri on Membook Oy:n palvelussa. Membook Oy käsittelee henkilötietoja yhdistyksen
+lukuun osapuolten välisen tietojenkäsittelysopimuksen mukaisesti.
+
+Emme luovuta tietoja suoramarkkinointiin. Viranomaisille luovutamme tietoja vain, kun laki sitä
+edellyttää. Jäsenrekisterin tietoja käsitellään ja säilytetään EU:n ja Euroopan talousalueen sisällä.
+
+== 8. Tietojen säilytysaika
+
+Säilytämme henkilötietoja jäsenyyden ajan. Kun jäsenyys päättyy eroon tai erottamiseen,
+poistamme tiedot jäsenrekisteristä viimeistään 30 päivän kuluessa.
+
+Jäsenmaksujen tositteet ja laskutustiedot säilytämme kirjanpitolain mukaisesti kuusi (6) vuotta
+sen kalenterivuoden lopusta, jona tilikausi päättyi.
+
+== 9. Rekisterin suojauksen periaatteet
+
+Rekisteri on Membookin pilvipalvelussa, jonka tietoliikenne on salattu. Rekisteriin pääsevät
+henkilökohtaisilla tunnuksilla vain ne johtokunnan jäsenet ja toimihenkilöt, jotka tarvitsevat
+tietoja tehtävissään, tyypillisesti puheenjohtaja, sihteeri ja rahastonhoitaja. Poistamme
+käyttöoikeudet heti, kun tehtävä päättyy.
+
+== 10. Rekisteröidyn oikeudet
+
+Sinulla on oikeus:
+
+* *tarkastaa* itseäsi koskevat tiedot. Voit tarkastaa ja päivittää tietojasi myös omalla Membook-tililläsi.
+* *vaatia* virheellisen tai puutteellisen tiedon oikaisemista.
+* *pyytää* tietojesi poistamista tai käsittelyn rajoittamista, kun yhdistyslaki tai kirjanpitolaki ei estä sitä.
+* *tehdä valitus* valvontaviranomaiselle, tietosuojavaltuutetun toimistolle (https://tietosuoja.fi[tietosuoja.fi]),
+  jos katsot, että henkilötietojesi käsittelyssä rikotaan tietosuojalainsäädäntöä.
+
+Lähetä tietopyynnöt kirjallisesti kohdassa 2 mainitulle yhteyshenkilölle.
+
+ifdef::arjy-signal-group[]
+== 11. Signal-ryhmä
+
+Yhdistyksen Signal-ryhmään liittyminen on vapaaehtoista, eikä ryhmä kuulu jäsenrekisteriin.
+Ryhmän muut jäsenet näkevät profiilinimesi. Signal-sovelluksen tietojenkäsittelystä vastaa
+Signal omien tietosuojaehtojensa mukaisesti.
+endif::[]
+
+== Verkkosivusto
+
+Sivustolla ei käytetä evästeitä eikä kävijäseurantaa, ja fontit ladataan sivuston omalta
+palvelimelta. Sivusto on GitHub Pages -palvelussa. GitHub voi tietoturvasyistä tallentaa
+kävijöiden IP-osoitteita palvelimensa lokeihin.
+// end::tietosuoja[]

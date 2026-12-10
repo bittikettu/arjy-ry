@@ -1,0 +1,15 @@
+// Ärjy ry:n yhteystiedot: yksi lähde PDF-kirjasille ja verkkosivustolle.
+// site/src/_data/site.js lukee tämän tiedoston, joten verkkosivujen tiedot ovat samat kuin kirjasissa.
+//
+// Kirjoita arvo kaksoispisteen jälkeen. Tietoa, jota ei ole päätetty, ei kirjoiteta lainkaan:
+// jätä rivi kommentiksi (//), niin sitä ei näytetä. Tyhjä arvo (":arjy-email:") ei käy,
+// koska AsciiDoc pitää sitäkin asetettuna.
+//
+// :arjy-email: hallitus@example.fi
+// :arjy-address: c/o Puheenjohtaja, Katu 1, 60100 Seinäjoki
+// :arjy-business-id: 1234567-8
+// :arjy-register-number: 123.456
+:arjy-membership-form: https://secure.membook.fi/joining/bf7cf290-40af-43db-acc0-da1a0c39aa7f/
+// Signal-ryhmän kutsulinkki (Ryhmän asetukset → Ryhmälinkki). Linkki on julkinen:
+// kytke ryhmästä päälle "Hyväksy uudet jäsenet".
+:arjy-signal-group: place

@@ -7,8 +7,6 @@ import path from "node:path";
 import { convert } from "@asciidoctor/core";
 import { HtmlBasePlugin } from "@11ty/eleventy";
 
-const BOOKLETS = ["saannot.pdf", "graafinen-ohjeisto.pdf"];
-
 const FONTS = {
   "inter": ["400-normal", "400-italic", "600-normal", "700-normal"],
   "barlow-condensed": ["600-normal", "700-normal"],
@@ -37,7 +35,9 @@ export default function (eleventyConfig) {
   eleventyConfig.on("eleventy.after", async ({ directories }) => {
     const target = path.join(directories.output, "julkaisut");
     await fs.mkdir(target, { recursive: true });
-    for (const name of BOOKLETS) {
+    // One PDF per booklet folder (booklets/<name>/<name>.adoc → build/<name>.pdf).
+    const booklets = await fs.readdir(path.join("..", "booklets"), { withFileTypes: true });
+    for (const name of booklets.filter((entry) => entry.isDirectory()).map((entry) => `${entry.name}.pdf`)) {
       await fs.copyFile(path.join("..", "build", name), path.join(target, name))
         .catch((error) => { if (error.code !== "ENOENT") throw error; });
     }
