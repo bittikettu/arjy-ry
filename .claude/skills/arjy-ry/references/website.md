@@ -131,7 +131,9 @@ read `brand.md` for the palette and type roles.
   `prefers-reduced-motion` respected, alt text on content images, empty `alt` on decorative ones.
 
 Images: regenerate `src/assets/img/` with `python site/scripts/make-images.py` if
-`img/arjy-logo.png` changes. Use WebP for photos and the logo; keep each under ~200 kB.
+`img/arjy-logo.png` changes. The hero's drone wireframe (`drone-wireframe.svg`, on
+`.reticle::after`) comes from `python site/scripts/make-drone-wireframe.py --sculta PATH` if
+`shorts/assets/evo_max_4t.glb` changes. Use WebP for photos and the logo; keep each under ~200 kB.
 
 ## Privacy and legal
 

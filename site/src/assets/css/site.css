@@ -138,6 +138,7 @@ p { margin: 0; }
    with HUD corner brackets, and the patch inside a targeting reticle. */
 .hero {
   position: relative;
+  overflow: clip; /* the drone wireframe reaches past the page edges */
   border-bottom: 1px solid var(--line);
   background:
     linear-gradient(to bottom, rgba(17, 22, 27, 0) 40%, var(--black) 100%),
@@ -183,7 +184,7 @@ p { margin: 0; }
 
 .reticle {
   position: relative; width: clamp(14rem, 30vw, 22rem); aspect-ratio: 1; padding: 1.4rem;
-  border-radius: 50%;
+  border-radius: 50%; isolation: isolate;
   background:
     linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat,
     linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
@@ -192,6 +193,13 @@ p { margin: 0; }
   content: ""; position: absolute; inset: 0; border-radius: 50%;
   border: 1px solid var(--line);
   box-shadow: 0 0 0 0.6rem var(--black), 0 0 0 calc(0.6rem + 1px) rgba(0, 210, 255, 0.35);
+}
+/* The drone over the patch, seen from above: a faint wireframe of the Autel EVO Max 4T drawn
+   with Sculta (site/scripts/make-drone-wireframe.py). Decorative, so a background. */
+.reticle::after {
+  content: ""; position: absolute; z-index: -1; inset: -45% -75%;
+  background: url("../img/drone-wireframe.svg") center / contain no-repeat;
+  opacity: 0.16; transform: rotate(-14deg); pointer-events: none;
 }
 .reticle img { position: relative; width: 100%; filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.6)); }
 
