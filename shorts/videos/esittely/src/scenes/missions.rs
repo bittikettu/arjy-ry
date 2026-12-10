@@ -25,6 +25,8 @@ const DRONE_SIZE: f32 = 300.;
 const DRONE_CLOSE: f32 = 3.0;
 /// Speed past the waypoints, px/s: slow enough to read the card that opens.
 const CRUISE: f32 = 140.;
+/// When it has left the last waypoint and is gone, in scene seconds.
+const GONE: f32 = 7.6;
 
 /// Up from below the frame (close to the camera, so large), arcing over to come down into
 /// the first waypoint already facing along the route, past the other two, out at the bottom
@@ -57,26 +59,27 @@ impl Missions {
     pub fn new() -> Self {
         // Time, route node and speed (px/s) there. It shoots in on the music's hit (scene
         // second XF) and brakes hard into the first waypoint, cruises past the waypoints on
-        // their downbeats without stopping, and speeds away at the end.
+        // their downbeats without stopping, and speeds away at the end. The fast ends are
+        // about twice the average speed of their leg: faster and the smooth distance curve
+        // would overshoot and run back.
+        let route = Route::new(&ROUTE);
+        let enter = XF - 0.15;
+        let climb = route.node_distance(1);
+        let exit = route.length - route.node_distance(3);
         let flight = Flight::new(
-            Route::new(&ROUTE),
+            route,
             &[
-                (XF - 0.15, 0, 3200.),
+                (enter, 0, 2.1 * climb / (ARRIVALS[0] - enter)),
                 (ARRIVALS[0], 1, CRUISE),
                 (ARRIVALS[1], 2, CRUISE),
                 (ARRIVALS[2], 3, CRUISE),
-                (7.6, 4, 1500.),
+                (GONE, 4, 2.1 * exit / (GONE - ARRIVALS[2])),
             ],
             6.,
         );
         let spring = Easing::Spring { mass: 1.0, stiffness: 110.0, damping: 17.0 };
         let unfold = ARRIVALS.map(|a| fframes::timeline!(at a, animate 0.0_f32 => 1.0, spring));
-        Self {
-            flight,
-            trail: Route::new(&ROUTE[1..]),
-            climb: Route::new(&ROUTE[..1]).length,
-            unfold,
-        }
+        Self { flight, trail: Route::new(&ROUTE[1..]), climb, unfold }
     }
 
     fn card<'a>(&'a self, frame: &Frame, i: usize, t: f32) -> Svgr<'a> {

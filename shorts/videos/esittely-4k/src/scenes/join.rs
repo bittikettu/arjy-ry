@@ -1,6 +1,6 @@
 //! 4. Join: the call to action beside the badge; the drone flies over the badge on the
 //! final hit.
-use crate::video::{BADGE_X, C4, END, JOIN_HIT as HIT, TEXT_X, XF};
+use crate::video::{BADGE_X, C4, END, JOIN_HIT as HIT, SHEENS, TEXT_X, XF};
 use esittely::copy::{BUTTON, JOIN_TITLE, URL};
 use fframes::{
     Duration, FFramesContext, Frame, Overlap, Scale, Scene, Svgr, Transform, animation::Easing,
@@ -30,8 +30,6 @@ const BUTTON_Y: f32 = 520.;
 const BUTTON_W: f32 = 620.;
 const BUTTON_H: f32 = 116.;
 const URL_Y: f32 = 730.;
-/// The sheen crosses the button on these downbeats (scene seconds); the last is the final hit.
-const SHEENS: [f32; 3] = [2.4, 4.4, HIT];
 /// The flyover's speed, units/s: even, so it is over the badge on the hit.
 const FLYOVER_SPEED: f32 = 1250.;
 

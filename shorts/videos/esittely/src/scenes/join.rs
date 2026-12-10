@@ -1,5 +1,5 @@
 //! 4. Join: who can join, the button and the site address; a last flash on the final hit.
-use crate::video::{C4, END, JOIN_HIT as HIT, XF};
+use crate::video::{C4, END, JOIN_HIT as HIT, SHEENS, XF};
 use esittely::copy::{BUTTON, JOIN_TITLE, URL};
 use fframes::{
     Duration, FFramesContext, Frame, Overlap, Scale, Scene, Svgr, Transform,
@@ -25,9 +25,6 @@ pub struct Join {
 
 const TITLE_SIZE: usize = 116;
 const TITLE_GAP: f32 = 34.;
-/// The sheen crosses the button on these downbeats (scene seconds); the last is the final hit,
-/// when the drone is over the badge.
-const SHEENS: [f32; 3] = [2.4, 4.4, HIT];
 
 impl Join {
     pub fn new() -> Self {
