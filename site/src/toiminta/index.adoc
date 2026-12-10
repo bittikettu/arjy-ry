@@ -10,11 +10,10 @@ description: Ärjy ry tukee Etelä-Pohjanmaan maakuntajoukkojen koulutusta ja ka
 Tuemme drone- ja taktiikkahankintoja Etelä-Pohjanmaalla. Hankimme maakuntakomppanian
 koulutusta palvelevaa kalustoa, jotta paikallinen valmius ja teknologinen osaaminen vahvistuvat.
 
-== Koulutus ja tapahtumat
+== Tapahtumat
 
-Järjestämme vapaaehtoista maanpuolustuskoulutusta ja muuta maanpuolustusedellytyksiä
-vahvistavaa toimintaa. Lisäksi järjestämme kokouksia, opiskelu-, esitelmä- ja juhlatilaisuuksia
-sekä kuntoilu-, kilpailu- ja retkeilytoimintaa.
+Järjestämme kokouksia, opiskelu-, esitelmä- ja juhlatilaisuuksia sekä kuntoilu-, kilpailu- ja
+retkeilytoimintaa.
 
 == Reserviläisten yhdyssiteenä
 

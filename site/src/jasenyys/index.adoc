@@ -1,7 +1,7 @@
 ---
 layout: layouts/page.njk
 title: Jäsenyys
-lead: Jäseneksi pääsee jokainen vähintään 15-vuotias Suomen kansalainen. Yksityiset henkilöt, yritykset ja yhteisöt voivat tukea yhdistystä kannattajajäseninä.
+lead: Jäseneksi voi hakea vähintään 18-vuotias Suomen kansalainen, ja jäsenyydestä päättää johtokunta. Yksityiset henkilöt, yritykset ja yhteisöt voivat tukea yhdistystä kannattajajäseninä.
 description: Ärjy ry:n jäsenlajit, jäsenmaksu ja ohjeet jäseneksi liittymiseen.
 ---
 
@@ -14,12 +14,7 @@ endif::[]
 == Jäsenlajit
 
 Varsinainen jäsen::
-Vähintään 15-vuotias Suomen kansalainen. Äänioikeus yhdistyksen kokouksissa.
-
-Nuorisojäsen::
-15–26-vuotias, joka opiskelee, palvelee Puolustusvoimissa tai on vastaavassa elämäntilanteessa.
-Äänioikeus yhdistyksen kokouksissa. Jäsenyys muuttuu varsinaiseksi sen vuoden lopussa,
-jona täytät 26 vuotta.
+Vähintään 18-vuotias Suomen kansalainen. Äänioikeus yhdistyksen kokouksissa.
 
 Kannattaja- tai lahjoittajajäsen::
 Yksityinen henkilö, yritys tai muu yhteisö. Läsnäolo- ja puheoikeus kokouksissa, ei äänioikeutta.

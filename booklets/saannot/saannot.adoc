@@ -16,13 +16,13 @@ Yhdistyksen nimi on Ärjy ry, sen kotipaikka on Seinäjoki ja toiminta-alue Etel
 == Tarkoitus ja toiminta
 
 === 2 §
-Yhdistyksen tarkoituksena on toimia Etelä-Pohjanmaan maakuntajoukkojen tukiyhdistyksenä ja jäsentensä yhdyssiteenä, tukea Etelä-Pohjanmaan ja Pohjanmaan turvallisuutta edistävää toimintaa, kohottaa ja ylläpitää maanpuolustustahtoa sekä vaikuttaa yleisten maanpuolustusedellytysten parantumiseen yhdistyksen toiminta-alueella. Yhdistys ylläpitää ja kehittää paikallista vapaaehtoista maanpuolustustoimintaa etenkin Etelä-Pohjanmaan ja toiminta-alueensa maakuntajoukkojen sotilaallisia valmiuksia palvelevan ja tukevan koulutuksen näkökulmasta.
+Yhdistyksen tarkoituksena on toimia Etelä-Pohjanmaan maakuntajoukkojen tukiyhdistyksenä ja jäsentensä yhdyssiteenä, tukea Etelä-Pohjanmaan ja Pohjanmaan turvallisuutta edistävää toimintaa, kohottaa ja ylläpitää maanpuolustustahtoa sekä vaikuttaa yleisten maanpuolustusedellytysten parantumiseen yhdistyksen toiminta-alueella. Yhdistys ylläpitää ja kehittää paikallista vapaaehtoista maanpuolustustoimintaa etenkin tukemalla Etelä-Pohjanmaan ja toiminta-alueensa maakuntajoukkojen toimintaa.
 
 Tarkoituksensa toteuttamiseksi yhdistys:
 
 * tukee Etelä-Pohjanmaan ja toiminta-alueensa maakuntajoukkojen toimintaa,
 * ohjaa ja tukee jäsentensä toimintaa reserviläisinä sekä tiedottaa mahdollisuuksista toimia vapaaehtoisen maanpuolustustyön hyväksi,
-* järjestää kokouksia, opiskelu-, esitelmä- ja juhlatilaisuuksia, erilaista kuntoilu-, kilpailu- ja retkeilytoimintaa sekä vapaaehtoista maanpuolustuskoulutusta ja muuta maanpuolustusedellytyksiä vahvistavaa toimintaa.
+* järjestää kokouksia, opiskelu-, esitelmä- ja juhlatilaisuuksia, erilaista kuntoilu-, kilpailu- ja retkeilytoimintaa sekä muuta maanpuolustustahtoa vahvistavaa toimintaa.
 
 === 3 §
 Toimintansa tukemiseksi yhdistys voi ottaa vastaan lahjoituksia, avustuksia ja testamentteja sekä järjestää asianomaisella luvalla arpajaisia, rahankeräyksiä, myyjäisiä ja huvitilaisuuksia. Yhdistys voi omistaa kiinteää ja irtainta omaisuutta. Lisäksi yhdistys voi harjoittaa julkaisutoimintaa sekä sellaista taloudellista toimintaa, joka muutoin välittömästi liittyy sen tarkoituksen toteuttamiseen taikka jota on pidettävä taloudellisesti vähäarvoisena.
@@ -30,14 +30,14 @@ Toimintansa tukemiseksi yhdistys voi ottaa vastaan lahjoituksia, avustuksia ja t
 == Jäsenyyttä koskevat määräykset
 
 === 4 §
-Yhdistyksen varsinaiseksi jäseneksi tai nuorisojäseneksi voi päästä vähintään viisitoista (15) vuotta täyttänyt Suomen kansalainen, jonka yhdistyksen johtokunta jäseneksi hyväksyy. Nuorisojäseneksi hyväksymisen edellytyksenä on 15–26 vuoden iän lisäksi opiskelu oppilaitoksessa, palvelus Puolustusvoimissa tai muu näihin rinnastettavissa oleva elämäntilanne. Nuorisojäsenyys muuttuu varsinaiseksi jäsenyydeksi sen kalenterivuoden lopussa, jona jäsen täyttää 26 vuotta.
+Yhdistyksen varsinaiseksi jäseneksi voi päästä vähintään kahdeksantoista (18) vuotta täyttänyt Suomen kansalainen, jonka yhdistyksen johtokunta jäseneksi hyväksyy.
 
 Yhdistyksen kannattaja- tai lahjoittajajäseneksi voi päästä yksityinen henkilö tai oikeuskelpoinen yhteisö, jonka johtokunta sellaiseksi hyväksyy. Kannattaja- ja lahjoittajajäsenillä on läsnäolo- ja puheoikeus, mutta ei äänioikeutta yhdistyksen kokouksissa.
 
 Jäsen on vapaa yhdistyksen jäsenyydestä sen kalenterivuoden lopusta, jonka aikana hän on ilmoittanut eroamisestaan kirjallisesti (myös sähköpostitse) johtokunnalle tai sen puheenjohtajalle taikka ilmoittanut eroamisestaan yhdistyksen kokouksessa pöytäkirjaan merkittäväksi.
 
 === 5 §
-Varsinaiset jäsenet, nuorisojäsenet sekä kannattaja- ja lahjoittajajäsenet suorittavat yhdistykselle kultakin toimintavuodelta jäsenmaksun, jonka suuruuden yhdistyksen vuosikokous vahvistaa jäsenryhmittäin. Jäsenyyttä haettaessa hakija ilmoittaa, mihin jäsenryhmään hän hakee.
+Varsinaiset jäsenet sekä kannattaja- ja lahjoittajajäsenet suorittavat yhdistykselle kultakin toimintavuodelta jäsenmaksun, jonka suuruuden yhdistyksen vuosikokous vahvistaa jäsenryhmittäin. Jäsenyyttä haettaessa hakija ilmoittaa, mihin jäsenryhmään hän hakee.
 
 === 6 §
 Yhdistyksen tarkoitusperiä huomattavalla tavalla edistäneen henkilön voi yhdistyksen kokous johtokunnan esityksestä kutsua yhdistyksen kunniapuheenjohtajaksi tai kunniajäseneksi. Kunniapuheenjohtajaksi voidaan kutsua vain yhdistyksen puheenjohtajana aiemmin toiminut henkilö.
@@ -99,7 +99,7 @@ Yhdistyksen ylimääräinen kokous on pidettävä, kun yhdistyksen kokous niin p
 Kokouskutsu ja muut tiedonannot toimitetaan jäsenille joko jäsenille jaettavassa tiedotuslehdessä, kirjeitse, sähköpostitse tai ilmoittamalla yhdistyksen kotipaikkakunnalla ilmestyvässä sanomalehdessä. Vuosikokouksesta on ilmoitettava vähintään seitsemän (7) vuorokautta ja muista kokouksista vähintään viisi (5) vuorokautta ennen kokousta. Yhdistyksen kokoukseen voidaan osallistua johtokunnan tai yhdistyksen kokouksen niin päättäessä myös postitse taikka tietoliikenneyhteyden tai muun teknisen apuvälineen avulla kokouksen aikana tai ennen kokousta.
 
 === 17 §
-Yhdistyksen kokouksissa jokaisella varsinaisella jäsenellä, nuorisojäsenellä, kunniapuheenjohtajalla ja kunniajäsenellä on yksi ääni. Jäsenellä, joka ei ole suorittanut jäsenmaksuvelvollisuuttaan kolmen (3) kuukauden kuluessa sen erääntymisestä, ei kuitenkaan ole äänioikeutta yhdistyksen kokouksissa.
+Yhdistyksen kokouksissa jokaisella varsinaisella jäsenellä, kunniapuheenjohtajalla ja kunniajäsenellä on yksi ääni. Jäsenellä, joka ei ole suorittanut jäsenmaksuvelvollisuuttaan kolmen (3) kuukauden kuluessa sen erääntymisestä, ei kuitenkaan ole äänioikeutta yhdistyksen kokouksissa.
 
 Yhdistyksen kokouksissa ratkaistaan asiat yksinkertaisella ääntenenemmistöllä, jollei näissä säännöissä toisin mainita. Äänten mennessä tasan ratkaisee puheenjohtajan ääni, vaaleissa kuitenkin arpa. Milloin joku jäsenistä sitä vaatii, toimitetaan äänestys suljetuin lipuin, jolloin äänten mennessä tasan ratkaisee arpa.
 

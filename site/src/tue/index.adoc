@@ -1,7 +1,7 @@
 ---
 layout: layouts/page.njk
 title: Tue toimintaa
-lead: Tuellasi hankimme kalustoa ja järjestämme koulutusta Etelä-Pohjanmaan maakuntajoukoille.
+lead: Tuellasi hankimme kalustoa Etelä-Pohjanmaan maakuntajoukoille ja järjestämme tapahtumia jäsenillemme.
 description: Näin voit tukea Ärjy ry:tä kannattajajäsenenä, yhteistyökumppanina tai lahjoittajana.
 ---
 
