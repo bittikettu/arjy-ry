@@ -98,6 +98,22 @@ Without a tag the version is the short commit hash; commits after a tag appear a
 PDFs are written to `build/`. Each run renders the selected sources again and returns a
 failure status if Docker or the renderer fails. Render the templates to preview the theme.
 
+=== GitHub Actions
+
+`.github/workflows/pdf.yml` runs on pushes to `main`, pull requests, tags and on demand
+(_Actions → PDF → Run workflow_). It runs the tests, builds the Docker image from the
+`Dockerfile` (cached between runs) and renders every booklet in `booklets/` and all minutes in
+`meetings/` with `create-book-pdf.sh`. The PDFs are uploaded as the artifact
+`arjy-pdf-<version>`; the run summary lists them with the version they carry.
+
+Pushing a tag renders the PDFs at that tag and attaches them to a GitHub release:
+
+[source,shell]
+----
+git tag -a saannot-v1.0 -m "Säännöt v1.0"
+git push origin saannot-v1.0
+----
+
 === Optional CMake build
 
 CMake 3.16 or newer adds dependency tracking. It uses a local `asciidoctor-pdf`

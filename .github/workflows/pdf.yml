@@ -1,0 +1,104 @@
+name: PDF
+
+# Renders all booklets and minutes with the repository's own tooling
+# (Dockerfile + create-book-pdf.sh). PDFs are uploaded as a workflow artifact;
+# pushing a tag (e.g. saannot-v1.0) also publishes them on a GitHub release.
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pdf-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Workflow tests
+        run: python3 -m unittest discover -s tests -v
+
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history and tags: git describe gives the version printed in every PDF.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Read image name
+        id: image
+        run: echo "name=$(sed -n 's/^container=//p' container.conf | tr -d '\r')" >> "$GITHUB_OUTPUT"
+
+      - name: Build Docker image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          load: true
+          tags: ${{ steps.image.outputs.name }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Render booklets
+        run: |
+          set -eu
+          for document in booklets/*/*.adoc; do
+            [ -f "$document" ] || continue
+            echo "::group::$document"
+            sh create-book-pdf.sh "$document"
+            echo "::endgroup::"
+          done
+
+      - name: Render minutes
+        run: |
+          set -eu
+          for directory in meetings/[0-9][0-9][0-9][0-9]; do
+            [ -d "$directory" ] || continue
+            year=${directory##*/}
+            if ls "$directory"/[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*.adoc >/dev/null 2>&1; then
+              echo "::group::$directory"
+              sh create-book-pdf.sh all "$year"
+              echo "::endgroup::"
+            fi
+          done
+
+      - name: Version
+        id: version
+        run: |
+          version=$(sed -n 's/^:git-version: //p' version.adoc)
+          echo "Rendered version: $version"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "### PDFs rendered at \`$version\`" >> "$GITHUB_STEP_SUMMARY"
+          for pdf in build/*.pdf; do echo "- ${pdf#build/}"; done >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: arjy-pdf-${{ steps.version.outputs.version }}
+          path: build/*.pdf
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: [test, render]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: arjy-pdf-*
+          merge-multiple: true
+          path: pdf
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: pdf/*.pdf
