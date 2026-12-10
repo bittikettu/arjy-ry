@@ -132,25 +132,47 @@ privacy policy depend on them.
 Social media links are the `social` list in `site/src/_data/site.js`. Fill in a real address
 for each before pushing; a placeholder becomes a broken link on the site.
 
-== Meeting minutes
+== Agendas and meeting minutes
 
-. Create the file from the template. The skill's script fills in the date, the number and the
-  decision anchors, and names the previous minutes:
+One file serves a meeting as both its agenda (esityslista) and its minutes (pöytäkirja), from
+the one template `templates/meeting/minutes_template.adoc`. The line `:esityslista:` in the
+header makes it the agenda: the title reads "esityslista", and the attendance rows, the
+action table and the signatures are hidden. Deleting that line makes it the minutes.
+
+. Before the meeting, create the agenda and send its PDF with the notice, at least three days
+  ahead (bylaws § 9). The skill's script fills in the date and the number, and names the
+  previous minutes, whose open actions go to § 5:
 +
 [source,shell]
 ----
-python .claude/skills/arjy-ry/scripts/new_minutes.py 2027-01-14 --meeting hallitus --number 1
+python .claude/skills/arjy-ry/scripts/new_minutes.py 2027-01-14 --agenda --meeting hallitus --number 1
 ----
 +
-Or copy `templates/meeting/minutes_template.adoc`, or the previous minutes, to
-`meetings/YYYY/YYYY-MM-DD_<meeting>.adoc` by hand. Keep `:root: ../..` so the header, theme
-and logo resolve.
-. Fill in the title, `:docdate:`, time, place and attendees.
-. Write each decision after its § as `*Päätös:*`. Give it a stable anchor such as
-  `[[paatos-2027-01-14-01]]` when it will be referred to later.
+Without `--agenda` the file starts as the minutes. Or copy the template, or the previous
+minutes, to `meetings/YYYY/YYYY-MM-DD_<meeting>.adoc` by hand. Keep `:root: ../..` so the
+header, theme and logo resolve.
+. Fill in the number, `:docdate:`, `:tarkastaja1:` and `:tarkastaja2:` (the minute checkers,
+  printed in § 3 and the signatures), time and place. Every item to decide gets a
+  description list with the proposal and the proposed decision:
++
+[source,asciidoc]
+----
+[#paatos-{docdate}-03]
+Esitys:: Hyväksytään esityslista kokouksen työjärjestykseksi.
+Päätös:: Hyväksyttiin esityslista kokouksen työjärjestykseksi.
+----
++
+The anchor names the decision; `{docdate}` makes the id `paatos-2027-01-14-03`. Write the
+attribute form `[#…]`: in the `[[…]]` form an attribute is not resolved, and the anchor ends
+up inside the text. Commit the agenda as sent.
+. At the meeting, delete `:esityslista:`, fill in the attendees, and correct each `Päätös::`
+  where the meeting decided otherwise than proposed.
 . Give each action one owner, a due date and a status. Carry the open actions of the previous
   minutes to § 5 and the new action table.
 . Mark items that were not discussed `Ei käsitelty`, then commit the source.
+
+The signature block is shared: `header/allekirjoitukset.adoc`. A change to it shows in all
+minutes rendered after it, so change its layout, not its wording.
 
 The bylaws set the rules for meetings: notice periods, quorum, voting and the annual
 meeting's agenda (§§ 9, 14–18). The skill's `references/minutes.md` lists them.
@@ -336,7 +358,7 @@ vuosikokouksesta" or "päivitä sähköposti sivuille". It contains:
 |===
 |SKILL.md |Principles (one source per fact, minutes as an archive, the bylaws decide, legal checks) and the workflow, including how to check results.
 |references/ |`minutes.md` (with the bylaws' meeting rules), `booklets.md`, `website.md`, `brand.md`, `asciidoc.md`, `publishing.md`.
-|scripts/ |`new_minutes.py` (minutes from the template), `pdf_pages.py` (PDF pages to PNG for review), `screenshot.py` (desktop and phone screenshots of a page).
+|scripts/ |`new_minutes.py` (a meeting's agenda or minutes from the template), `pdf_pages.py` (PDF pages to PNG for review), `screenshot.py` (desktop and phone screenshots of a page).
 |===
 
 Update the skill when the tooling changes, so that it keeps describing the repository as it is.

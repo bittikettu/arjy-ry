@@ -1,20 +1,55 @@
-# Meeting minutes (pöytäkirjat)
+# Agendas and meeting minutes (esityslistat ja pöytäkirjat)
 
 ## Files
 
-- Template: `templates/meeting/minutes_template.adoc`. Theme `arjy-minutes` (article layout,
-  running header with title, date and logo), set by `header/minutes_header.adoc`.
-- Minutes: `meetings/YYYY/YYYY-MM-DD_<meeting>.adoc`, e.g. `meetings/2027/2027-01-14_hallitus.adoc`.
-  The date-prefixed name is what makes a file a document; other `.adoc` files in `meetings/`
-  are treated as includes (attachments, long tables).
+- Template: `templates/meeting/minutes_template.adoc`, one template for both the agenda
+  (esityslista) and the minutes (pöytäkirja). Theme `arjy-minutes` (article layout, running
+  header with title, date and logo), set by `header/minutes_header.adoc`.
+- Meeting: `meetings/YYYY/YYYY-MM-DD_<meeting>.adoc`, e.g. `meetings/2027/2027-01-14_hallitus.adoc`.
+  The same file is first the agenda, then the minutes. The date-prefixed name is what makes a
+  file a document; other `.adoc` files in `meetings/` are treated as includes (attachments,
+  long tables).
 - Keep `:root: ../..` so the header, theme and logo resolve.
+- Signatures: `header/allekirjoitukset.adoc`, included by the template. It is shared by all
+  minutes, so a change to it shows in every set rendered after it: change its layout only.
 
-Create a new file with the script, which fills the date, number and anchors and tells you
-which minutes came before:
+## Agenda or minutes: the `:esityslista:` switch
+
+The header line `:esityslista:` (before the `minutes_header.adoc` include) makes the file the
+agenda. `minutes_header.adoc` then sets `{asiakirja}` to "esityslista" for the title, and the
+`ifndef::esityslista[]` blocks hide the minutes-only parts: Läsnä/Poissa rows, Toimenpiteet
+and Allekirjoitukset. Sentences that differ by tense use one-line conditionals:
+
+```asciidoc
+ifdef::esityslista[Puheenjohtaja avaa kokouksen.]
+ifndef::esityslista[Puheenjohtaja avasi kokouksen klo hh.mm.]
+```
+
+Deleting the line (and its comment) turns the agenda into the minutes. Commit the agenda as
+sent before that, so its version stays in the history.
+
+Create the file with the script, which fills the date and number and tells you which minutes
+came before:
 
 ```sh
-python .claude/skills/arjy-ry/scripts/new_minutes.py 2027-01-14 --meeting hallitus --number 1
+python .claude/skills/arjy-ry/scripts/new_minutes.py 2027-01-14 --agenda --meeting hallitus --number 1
 ```
+
+Without `--agenda` the file starts as the minutes.
+
+## Writing the agenda
+
+- Title: `= Hallituksen kokous N/YYYY — {asiakirja}`. Fill Aika and Paikka, the proposed
+  pöytäkirjantarkastajat in `:tarkastaja1:` / `:tarkastaja2:`, and § 5 from the previous
+  minutes' open actions.
+- An item to decide: a short presentation (selostus), then a description list with its anchor:
+  `[#paatos-{docdate}-NN]`, `Esitys::` the proposal in the present passive ("Hyväksytään …") and
+  `Päätös::` the decision as it will read if the proposal passes, in the past tense
+  ("Hyväksyttiin …"). Both are in the agenda that goes out with the notice. Leave `...` where
+  the board has not drafted it, and tell the user what is still open.
+- An item only for information has no `Esitys::`, so it gets no decision.
+- Keep a blank line before every `==` heading; without it the heading becomes text of the list
+  above it. `tests/test_new_minutes.py` checks this and the anchors in the template.
 
 ## What the bylaws require
 
@@ -65,15 +100,23 @@ the chair and secretary and checked by the two pöytäkirjantarkastajat.
 
 ## Writing the minutes
 
-- Title line: `= Hallituksen kokous N/YYYY — pöytäkirja` (or johtokunnan, vuosikokous …). N is
-  the running number of that body's meetings in the year.
+- Title line: `= Hallituksen kokous N/YYYY — {asiakirja}` (or johtokunnan, vuosikokous …);
+  `{asiakirja}` prints esityslista or pöytäkirja. N is the running number of that body's
+  meetings in the year.
 - `:docdate:` is the meeting date in ISO form; it prints in the running header.
+- `:tarkastaja1:` and `:tarkastaja2:` in the header are the two pöytäkirjantarkastajat; § 3 and
+  the signature block print them, so set the names once there.
 - Fill the Aika / Paikka / Läsnä / Poissa table. Name the chair and secretary in Läsnä.
 - Each item is `== N § Otsikko`. Write what was presented in plain past tense
   ("Rahastonhoitaja esitteli …"), then the decision.
-- Each decision is a paragraph `*Päätös:* …`. Give it an anchor when it may be referred to
-  later: `[[paatos-YYYY-MM-DD-01]]` on the line before, numbered in order within the meeting.
-  Refer to it later with `<<paatos-2027-01-14-01>>` in the same file, or by date and § in another.
+- Delete `:esityslista:` and fill the attendees. Each decision is a description list
+  `Esitys:: …` / `Päätös:: …`; correct `Päätös::` where the meeting decided otherwise than
+  proposed. Its anchor is `[#paatos-{docdate}-01]` on the line before `Esitys::`, numbered in
+  order within the meeting; renumber when you add or remove a decision.
+  `{docdate}` resolves to the meeting date, so the id is `paatos-2027-01-14-01`. Use the `[#…]`
+  form: `[[paatos-{docdate}-01]]` does not resolve the attribute as a block anchor and turns
+  into an inline anchor inside the paragraph. Refer to it with `<<paatos-{docdate}-01>>` in
+  the same file, or by date and § in another.
 - Purchases (§ Hankinnat) go in the table: item, price in euros, supplier, recipient.
 - An item not discussed: write `Ei käsitelty.` Do not delete the heading.
 - Unknown facts (names, sums, times) stay as the template's placeholders and are reported to

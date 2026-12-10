@@ -75,9 +75,10 @@ masthead is the one loud element; everything else stays quiet.
 
 Run from the repository root.
 
-- `scripts/new_minutes.py DATE [--meeting hallitus] [--number N] [--title "..."]` creates
-  `meetings/YYYY/DATE_<meeting>.adoc` from the template with the date filled in, and prints the
-  previous minutes so you can carry open actions over.
+- `scripts/new_minutes.py DATE [--agenda] [--meeting hallitus] [--number N] [--title "..."]`
+  creates `meetings/YYYY/DATE_<meeting>.adoc` from the template, as the agenda with `--agenda`
+  (delete its `:esityslista:` line to make it the minutes), and prints the previous minutes so
+  you can carry open actions over.
 - `scripts/pdf_pages.py PDF OUTDIR [--scale 1.1]` renders every page of a PDF to PNG for review.
 - `scripts/screenshot.py URL OUT.png [--width 1440] [--height 2000] [--mobile]` screenshots a
   page with headless Chrome. `--mobile` renders it inside a 390 px frame, because headless
