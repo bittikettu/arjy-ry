@@ -1,91 +1,275 @@
-= Ärjy ry documents
+= Ärjy ry
+:toc: macro
+:toclevels: 2
+:toc-title: Contents
 
-AsciiDoc sources for Ärjy ry meeting minutes and booklets, rendered to PDF with the
-Ärjy brand theme. Sources are versioned in Git; past minutes are an archive and are not
-rewritten when the tooling changes.
+Ärjy ry — Etelä-Pohjanmaa Support Squad is the support association of the Etelä-Pohjanmaa
+maakuntakomppania, based in Seinäjoki. This repository holds everything the association
+writes: meeting minutes, booklets such as the bylaws and the privacy policy, and the public
+website at https://bittikettu.github.io/arjy-ry/.
 
-== Layout
+All of it is AsciiDoc in Git, styled by one brand guide:
+
+* *PDFs*: minutes and booklets, rendered with Asciidoctor PDF in Docker, each stamped with the
+  git version it came from.
+* *Website*: built with Eleventy from the same AsciiDoc. Texts that exist as booklets (bylaws,
+  privacy policy) are included in the site from the booklet, so the PDF and the web page cannot
+  disagree.
+* *Publishing*: a push to `main` renders the PDFs and deploys the website with GitHub Actions;
+  a tag publishes a release.
+
+toc::[]
+
+== Quick start
+
+You need Git and Docker for the PDFs, Node.js 20 or newer for the website, and optionally
+Python 3 and CMake for the tests.
+
+[source,shell]
+----
+git clone git@github.com:bittikettu/arjy-ry.git
+cd arjy-ry
+
+create-book-pdf.bat booklets\saannot\saannot.adoc   # Windows: render the bylaws to build/
+sh create-book-pdf.sh booklets/saannot/saannot.adoc # Linux / macOS
+
+cd site
+npm install
+npm start                                           # website preview at http://localhost:8080
+----
+
+[cols="2,3"]
+|===
+|To … |Start in
+
+|write meeting minutes |<<Meeting minutes>>, `templates/meeting/`
+|write or change a booklet |<<Booklets>>, `templates/booklet/`
+|add a news item or change a web page |<<Website>>, `site/src/`
+|change an email address, the membership form or the Signal group |<<Contact details>>, `header/yhteystiedot.adoc`
+|change colours, fonts or the logo |<<Brand>>, `theme/`, `site/src/assets/css/site.css`
+|release a PDF or publish the site |<<Rendering and versions>>, <<Publishing>>
+|let Claude Code do it |<<Claude Code skill>>
+|===
+
+== Repository layout
 
 [cols="1m,3"]
 |===
-|meetings/YYYY/ |Minutes, named `YYYY-MM-DD_<meeting>.adoc` (e.g. `2026-12-10_hallitus.adoc`). Other `.adoc` files there are treated as includes, not documents.
-|booklets/<name>/ |Booklets and guides, one folder each with its images.
+|meetings/YYYY/ |Minutes, named `YYYY-MM-DD_<meeting>.adoc`. Other `.adoc` files there are includes, not documents.
+|booklets/<name>/ |Booklets, one folder each with its images: `saannot` (bylaws), `tietosuoja` (privacy policy), `graafinen-ohjeisto` (brand guide).
 |templates/ |`meeting/minutes_template.adoc` (pöytäkirja) and `booklet/booklet_template.adoc`.
-|header/ |Shared document attributes, included by every document.
-|theme/ |Asciidoctor PDF themes: `arjy` (booklets), `arjy-minutes`, `arjy-compact` (no page break per chapter).
-|img/ |Brand sources (`logo.jpeg`, `typography.jpeg`) and the derived transparent logos used in PDFs.
-|site/ |The website (GitHub Pages); see <<Website>>.
+|header/ |Attributes included by every document: `common.adoc`, `booklet_header.adoc`, `minutes_header.adoc`, and `yhteystiedot.adoc`, the association's contact details for PDFs and website.
+|theme/ |Asciidoctor PDF themes: `arjy` (booklets), `arjy-compact` (no page break per chapter), `arjy-minutes`.
+|img/ |Brand sources (`logo.jpeg`, `typography.jpeg`) and the transparent logos used in PDFs.
+|site/ |The website: Eleventy configuration, pages, layouts, CSS and web images.
+|.github/workflows/ |`pdf.yml`: tests, PDFs, website build and deployment, releases.
+|.claude/skills/arjy-ry/ |The Claude Code skill for this repository.
+|tests/ |Tooling tests (fake renderer, no Docker needed).
+|create-book-pdf.bat, .sh |Render scripts. `Dockerfile` and `container.conf` define the renderer image.
 |===
 
 == Brand
 
-The theme follows the Ärjy ry brand guide in `img/typography.jpeg`:
+Everything follows the Ärjy ry brand guide, Brändiopas v1.0: the original is
+`img/typography.jpeg`, and `booklets/graafinen-ohjeisto/` presents it as a booklet.
 
-* Colours: electric cyan `#00D2FF`, tactical olive `#4A5833`, coyote tan `#B89C6A`,
-  tactical black `#11161B`, warm cream `#F4F1E6`, deep pine `#212B18`.
-  On white paper, cyan is used for rules and accents; text links use the darker `#007C99`.
-* Fonts: Barlow Condensed (headings), Inter (body), JetBrains Mono (technical text and the
-  minutes header), Saira Stencil One (booklet cover title, an open-licence stand-in for
-  the military/DIN stencil display face).
-* Roles for inline text: `[.cyan]#…#`, `[.olive]#…#`, `[.coyote]#…#`, `[.mono]#…#`, `[.stencil]#…#`,
-  and action statuses `[.open]#Avoin#`, `[.waiting]#Odottaa#`, `[.blocked]#Estynyt#`, `[.done]#Valmis#`.
+[cols="2,1m,3",options="header"]
+|===
+|Colour |Hex |Role
+|Sähkönsininen, electric cyan |#00D2FF |Accent: buttons, links, active state, drones
+|Taktinen oliivi, tactical olive |#4A5833 |Main colour: brand surfaces, PDF headings, table heads
+|Kojootinruskea, coyote tan |#B89C6A |Secondary text and sub-headings
+|Taktinen musta, tactical black |#11161B |Web background, PDF cover
+|Kärpänvalkoinen, warm cream |#F4F1E6 |Body text on dark, paper, light panels
+|Havunvihreä, deep pine |#212B18 |Footers, lower sections, dark print surfaces
+|===
+
+On white paper cyan is only for rules and accents; links and highlighted text use the darker
+`#007C99`. That shade is the repository's addition, not part of the original guide.
+
+[cols="1,2,2",options="header"]
+|===
+|Role |Font |Used for
+|Display |Saira Stencil One |Cover title, website h1 and brand name. Open-licence stand-in for the Military/DIN Stencil of the guide.
+|Sub-headings |Barlow Condensed |Headings, table heads, buttons, menu, uppercase
+|Body |Inter |All running text
+|Technical |JetBrains Mono |Telemetry lines, minutes header, dates and versions
+|===
+
+All four fonts are under the SIL Open Font License. The `Dockerfile` installs them, verified
+by checksum, for the PDFs. The website serves them itself from the `@fontsource` packages, so
+pages make no requests to font services.
+
+Inline roles work in PDFs and on the website: `[.cyan]#…#`, `[.olive]#…#`, `[.coyote]#…#`,
+`[.mono]#…#`, `[.stencil]#…#`, and the action statuses `[.open]#Avoin#`, `[.waiting]#Odottaa#`,
+`[.blocked]#Estynyt#`, `[.done]#Valmis#`. The brand guide booklet also uses the PDF-only roles
+`display`, `subhead`, `telemetry`, `button` and `on-dark`.
 
 `img/arjy-logo.png` and `img/arjy-logo-small.png` are circular, transparent crops of
-`img/logo.jpeg`. Regenerate them if the logo changes.
+`img/logo.jpeg`; `site/scripts/make-images.py` derives the web sizes from the former.
+Regenerate both if the logo changes.
 
-== Write minutes
+== Contact details
 
-. Copy `templates/meeting/minutes_template.adoc`, or the previous minutes, to
-  `meetings/YYYY/YYYY-MM-DD_<meeting>.adoc`. Keep `:root: ../..` so the header, theme and logo resolve.
-. Update the title, `:docdate:`, time, place and attendees.
-. Record each decision after its § as `*Päätös:*`, with a stable anchor such as
-  `[[paatos-YYYY-MM-DD-01]]` when it will be referred to later.
-. Give each action one owner, a due date and a status. Carry open actions to the next meeting's § 5.
-. Mark items that were not discussed as `Ei käsitelty`, then commit the source.
+`header/yhteystiedot.adoc` is the only place for the association's contact details. The
+booklets include it, and the website reads it through `site/src/_data/site.js`:
 
-== Write a booklet
+[source,asciidoc]
+----
+:arjy-email: hallitus@example.fi
+:arjy-address: c/o …, 60100 Seinäjoki
+:arjy-business-id: 1234567-8
+:arjy-register-number: 123.456
+:arjy-membership-form: https://secure.membook.fi/joining/…
+:arjy-signal-group: https://signal.group/#…
+----
 
-Copy `templates/booklet/booklet_template.adoc` to `booklets/<name>/<name>.adoc` and keep
-`:root: ../..`. The first lines are the title (`Ärjy ry: Subtitle` gives a title and a
-subtitle on the cover), the author line and the revision line. Set `:pdf-theme: arjy-compact`
-after the include line to drop the page break before each chapter.
+Leave out a value that is not decided: keep the line commented out (`// :arjy-email: …`). An
+empty value (`:arjy-email:`) counts as set in AsciiDoc. Pages show only the details that are
+set: the contacts page, the membership page's joining steps and sections 1, 2 and 11 of the
+privacy policy depend on them.
 
-== Export PDF
+Social media links are the `social` list in `site/src/_data/site.js`. Fill in a real address
+for each before pushing; a placeholder becomes a broken link on the site.
 
-The scripts need Docker. The image named in `container.conf` (`arjy/asciidoc`) is built from the
-`Dockerfile` on first use; it adds the brand fonts, checksum-verified, to the official
-Asciidoctor image. Rebuild it after changing the Dockerfile:
+== Meeting minutes
+
+. Create the file from the template. The skill's script fills in the date, the number and the
+  decision anchors, and names the previous minutes:
++
+[source,shell]
+----
+python .claude/skills/arjy-ry/scripts/new_minutes.py 2027-01-14 --meeting hallitus --number 1
+----
++
+Or copy `templates/meeting/minutes_template.adoc`, or the previous minutes, to
+`meetings/YYYY/YYYY-MM-DD_<meeting>.adoc` by hand. Keep `:root: ../..` so the header, theme
+and logo resolve.
+. Fill in the title, `:docdate:`, time, place and attendees.
+. Write each decision after its § as `*Päätös:*`. Give it a stable anchor such as
+  `[[paatos-2027-01-14-01]]` when it will be referred to later.
+. Give each action one owner, a due date and a status. Carry the open actions of the previous
+  minutes to § 5 and the new action table.
+. Mark items that were not discussed `Ei käsitelty`, then commit the source.
+
+The bylaws set the rules for meetings: notice periods, quorum, voting and the annual
+meeting's agenda (§§ 9, 14–18). The skill's `references/minutes.md` lists them.
+
+Past minutes are an archive: they are not rewritten when the tooling or the template changes.
+Minutes are not published on the website. The repository is public, though, so the sources
+can be read on GitHub and the rendered PDFs are in the workflow artifacts and releases. Write
+minutes as public documents.
+
+== Booklets
+
+Copy `templates/booklet/booklet_template.adoc` to `booklets/<name>/<name>.adoc` (a lowercase
+ASCII name: it becomes the PDF's name) and keep `:root: ../..`. The first lines are:
+
+* the title: `Ärjy ry: Subtitle` gives the stencil title and a subtitle on the cover,
+* the author line,
+* an optional revision line (`v1.0, 2027-01-14`); without it the cover shows the git date.
+
+Set `:pdf-theme: arjy-compact` after the include line to drop the page break before each
+chapter. Images go in the booklet's folder.
+
+=== Booklets on the website
+
+A text that belongs both in a PDF and on the website is written once, in the booklet. The
+booklet marks its body with `// tag::<name>[]` and `// end::<name>[]` comments, and the web
+page includes it:
+
+[source,asciidoc]
+----
+\include::../../../booklets/tietosuoja/tietosuoja.adoc[tag=tietosuoja]
+----
+
+The bylaws (`/saannot/`) and the privacy policy (`/tietosuoja/`) work this way. Within the
+tagged body, use only attributes both sides know: contact details come from
+`include::../../header/yhteystiedot.adoc[]` inside the tag (include paths are relative to the
+file that contains them, so the line works from both). The PDF of every booklet is published
+on the website under `/julkaisut/<name>.pdf`.
+
+=== Bylaws and privacy policy
+
+The bylaws are registered with PRH. Change `booklets/saannot/saannot.adoc` only to record an
+amendment the association meeting has decided (3/4 of the votes, § 21), and tag the release.
+
+The privacy policy (`booklets/tietosuoja/tietosuoja.adoc`) must stay true. Update it, and its
+`:updated:` date, when the membership register, the joining form's fields, the Signal group,
+retention times, or the website's cookies and third-party content change. Link it from the
+Membook joining form.
+
+== Website
+
+`site/` is an https://www.11ty.dev/[Eleventy] site in the brand guide's dark "WWW-sivut" theme,
+published on GitHub Pages.
 
 [source,shell]
 ----
-docker build -t arjy/asciidoc .
+cd site
+npm install
+npm start          # preview at http://localhost:8080, rebuilds on save
+npx @11ty/eleventy # one build into site/_site
 ----
+
+The preview server watches `site/` only. Restart it after changing a booklet or `header/`,
+or after adding a new page folder.
+
+[cols="1m,3"]
+|===
+|src/<page>/index.adoc |Content pages in AsciiDoc: `toiminta`, `jasenyys`, `tue`, `saannot`, `tietosuoja`. Front matter: `layout: layouts/page.njk`, `title`, optional `lead`, `description` and `pdf` (a download button).
+|src/ajankohtaista/ |News items, one file each: `YYYY-MM-DD-<slug>.adoc` with `layout: layouts/post.njk` and a `title`. The three newest appear on the front page.
+|src/index.njk, src/yhteystiedot/, src/ajankohtaista/index.njk |Pages that loop over data, in Nunjucks.
+|src/_data/ |`site.js` (site facts; contact details from `header/yhteystiedot.adoc`; social links), `nav.js` (main menu), `build.js` (version for the footer).
+|src/_includes/layouts/ |`base.njk` (head, header, footer), `page.njk`, `post.njk`.
+|src/assets/css/site.css |The whole web theme: brand tokens, layout, Asciidoctor output, inline roles.
+|src/assets/img/ |Web images made by `scripts/make-images.py`. `signal/` holds Signal's official logo, unmodified, with its usage rules in `README.txt`.
+|eleventy.config.js |AsciiDoc support (Asciidoctor.js), fonts, booklet PDFs, date filters, the news collection.
+|===
+
+In AsciiDoc pages the contact details are attributes: `{site-email}`, `{site-membership-form}`,
+`{site-signal-group}` and so on, unset when empty, so `ifdef::site-email[]` tests them.
+Internal links are written from the site root (`link:/saannot/[säännöt]`); the build adds the
+Pages path prefix.
+
+The site sets no cookies, has no analytics and loads nothing from other domains; the privacy
+policy says so. Adding any of these means updating the privacy policy in the same change. Do
+not publish a donation account before the money collection permit or small-collection notice
+(rahankeräyslaki) is in place.
+
+== Rendering and versions
+
+The render scripts need Docker. The image named in `container.conf` (`arjy/asciidoc`) is built
+from the `Dockerfile` on first use. Rebuild it after changing the Dockerfile:
+`docker build -t arjy/asciidoc .`
 
 [source,shell]
 ----
-# Windows
-create-book-pdf.bat 2026-12-10                  # all minutes of that date
-create-book-pdf.bat all 2026                    # all minutes of a year (default: latest year)
-create-book-pdf.bat booklets\opas\opas.adoc     # any single document
+# Windows (PowerShell or cmd)
+create-book-pdf.bat 2027-01-14                       # all minutes of that date
+create-book-pdf.bat all 2027                         # all minutes of a year (default: latest year)
+create-book-pdf.bat booklets\tietosuoja\tietosuoja.adoc
 # Linux / macOS
-sh create-book-pdf.sh 2026-12-10
+sh create-book-pdf.sh 2027-01-14
 ----
 
-=== Version information
+PDFs are written to `build/`. Each run renders the selected sources again and fails if Docker
+or the renderer fails. Render the templates to preview the theme.
 
-Every PDF carries the git state it was rendered from, so a printed or shared copy can be
-traced back to its source:
+Every PDF carries the git state it was rendered from, so a printed or shared copy can be traced
+back to its source:
 
-* footer of every page: `git describe` version and commit date, e.g. `saannot-v1.0 // 2026-12-10`
-* booklet cover: after the revision line, e.g. `Versio 1.0, 2026-12-10: git saannot-v1.0`
-* PDF metadata keywords
+* the footer of every page: the `git describe` version and commit date, e.g. `saannot-v1.0 // 2026-12-10`,
+* the booklet cover, after the revision line: `Versio 1.0, 2026-12-10: git saannot-v1.0`,
+* the PDF keywords.
 
-Before rendering, the scripts (and the CMake build) write `version.adoc` (ignored by git) with
-`git-version`, `git-commit`, `git-date` and `git-branch`; `header/common.adoc` includes it, and
-documents may use these attributes too. Without it, the values read `tuntematon`.
+The website footer shows the same version. Before rendering, the scripts write `version.adoc`
+(ignored by git) with `git-version`, `git-commit`, `git-date` and `git-branch`;
+`header/common.adoc` includes it and documents may use these attributes. Without it, the values
+read `tuntematon`.
 
-Uncommitted changes, including untracked documents, append `-dirty` and print a warning.
-A dirty PDF is a draft: to release a document, commit it, tag the commit and render again:
+Uncommitted changes, including untracked documents, add `-dirty` and print a warning. A dirty
+PDF is a draft. To release a document, commit it, tag the commit and render again:
 
 [source,shell]
 ----
@@ -96,88 +280,75 @@ create-book-pdf.bat booklets\saannot\saannot.adoc     # footer: saannot-v1.0
 Without a tag the version is the short commit hash; commits after a tag appear as
 `<tag>-<n>-g<hash>`.
 
-PDFs are written to `build/`. Each run renders the selected sources again and returns a
-failure status if Docker or the renderer fails. Render the templates to preview the theme.
-
-=== GitHub Actions
-
-`.github/workflows/pdf.yml` runs on pushes to `main`, pull requests, tags and on demand
-(_Actions → PDF → Run workflow_). It runs the tests, builds the Docker image from the
-`Dockerfile` (cached between runs) and renders every booklet in `booklets/` and all minutes in
-`meetings/` with `create-book-pdf.sh`. The PDFs are uploaded as the artifact
-`arjy-pdf-<version>`; the run summary lists them with the version they carry. The `site` job builds
-the website with the booklet PDFs, and on `main` the `deploy` job publishes it to GitHub Pages.
-
-Pushing a tag renders the PDFs at that tag and attaches them to a GitHub release:
-
-[source,shell]
-----
-git tag -a saannot-v1.0 -m "Säännöt v1.0"
-git push origin saannot-v1.0
-----
-
 === Optional CMake build
 
-CMake 3.16 or newer adds dependency tracking. It uses a local `asciidoctor-pdf`
-(with `asciidoctor-mathematical` and `asciidoctor-diagram`) when installed, otherwise Docker.
-A local renderer also needs the brand fonts in `/usr/share/fonts/arjy/`, as installed by the
+CMake 3.16 or newer adds dependency tracking. It uses a local `asciidoctor-pdf` (with
+`asciidoctor-mathematical` and `asciidoctor-diagram`) when installed, otherwise Docker. A local
+renderer also needs the brand fonts in `/usr/share/fonts/arjy/`, as installed by the
 Dockerfile; use Docker on hosts without them.
 
 [source,shell]
 ----
-cmake -S . -B build -DMEETING=2026-12-10
+cmake -S . -B build -DMEETING=2027-01-14
 cmake --build build --target meeting-pdf
 cmake --build build --target meetings        # list minutes
-cmake -S . -B build -DMEETING=booklets/opas/opas.adoc
+cmake -S . -B build -DMEETING=booklets/saannot/saannot.adoc
 ----
 
-`MEETING` accepts a date, `all` (latest year, or `-DYEAR=2026`), a filename substring or a
-path to an `.adoc` file. Use `-DARJY_FORCE_DOCKER=ON` to select Docker explicitly.
-The build tracks sources, local includes, themes, headers and images, and checks each output
-for a PDF signature. That is a basic file check, not a layout check: inspect the PDF before
-distributing it.
+`MEETING` accepts a date, `all` (latest year, or `-DYEAR=2027`), a filename substring or a path
+to an `.adoc` file. `-DARJY_FORCE_DOCKER=ON` selects Docker explicitly. The build tracks
+sources, local includes, themes, headers and images, and checks each output for a PDF
+signature. That is a file check, not a layout check: look at the PDF before distributing it.
 
-== Website
+== Publishing
 
-`site/` is the association's website, built with https://www.11ty.dev/[Eleventy] and published
-on GitHub Pages. It uses the same brand as the PDFs: the dark "WWW-sivut" theme of the brand guide,
-with the brand fonts self-hosted from npm (`@fontsource`), so pages make no requests to font services.
+`.github/workflows/pdf.yml` runs on pushes to `main`, pull requests, tags and on demand
+(_Actions → PDF → Run workflow_):
 
-[cols="1m,3"]
+[cols="1m,4"]
 |===
-|site/src/ |Pages in AsciiDoc (`.adoc`, converted with Asciidoctor.js), like the booklets. Pages that list
-data (front page, news list, contacts) are Nunjucks (`.njk`). Markdown (`.md`) also works.
-|site/src/ajankohtaista/ |News, one file each, named `YYYY-MM-DD-<slug>.adoc` with `layout: layouts/post.njk`.
-|site/src/_data/site.js |Contact details, business ID, membership form and Signal group links. Empty values are left out of the pages.
-In AsciiDoc pages each value is an attribute: `email` is `{site-email}`, `membershipForm` is
-`{site-membership-form}`; an empty value is unset, so `ifdef::site-email[]` tests it.
-|site/src/assets/css/site.css |The website theme. Inline roles match the PDF theme (`[.cyan]#…#` and so on).
-|site/src/assets/img/ |Web images derived from `img/arjy-logo.png` by `site/scripts/make-images.py`. `signal/` holds Signal's official logo, unmodified; see its `README.txt` for Signal's usage rules.
+|test |Runs the tooling tests.
+|render |Builds the Docker image (cached between runs), renders every booklet and all minutes, and uploads them as the artifact `arjy-pdf-<version>`. The run summary lists the PDFs and their version.
+|site |Builds the website with the booklet PDFs and the Pages path prefix.
+|deploy |On `main`: publishes the website to GitHub Pages.
+|release |On tags: attaches all PDFs, minutes included, to a public GitHub release.
 |===
 
-The rules page includes the text of `booklets/saannot/saannot.adoc` between its `tag::saannot[]`
-comments, so the website and the PDF come from one source. Booklet PDFs in `build/` are published
-under `/julkaisut/`; meeting minutes are never published on the website.
+A push to `main` therefore updates the public website within a few minutes. Pushing a tag
+publishes a release:
 
 [source,shell]
 ----
-cd site
-npm install
-npm start          # preview at http://localhost:8080, rebuilds on save
+git tag -a tietosuoja-v1.0 -m "Tietosuojaseloste v1.0"
+git push origin tietosuoja-v1.0
 ----
 
-The workflow builds the site with the PDFs it rendered and deploys it from `main`. The footer shows
-the `git describe` version, as the PDFs do. Pages must use *GitHub Actions* as its source
-(_Settings → Pages → Build and deployment_).
+GitHub Pages must use _GitHub Actions_ as its source (_Settings → Pages → Build and
+deployment_); it is set up for this repository.
 
-== Check the tooling
+== Claude Code skill
 
-With Python 3 and a CMake build tool installed:
+`.claude/skills/arjy-ry/` teaches Claude Code how this repository works. Claude Code loads it
+for any task here, such as "tee pöytäkirja huomisesta kokouksesta", "lisää uutinen
+vuosikokouksesta" or "päivitä sähköposti sivuille". It contains:
+
+[cols="1m,3"]
+|===
+|SKILL.md |Principles (one source per fact, minutes as an archive, the bylaws decide, legal checks) and the workflow, including how to check results.
+|references/ |`minutes.md` (with the bylaws' meeting rules), `booklets.md`, `website.md`, `brand.md`, `asciidoc.md`, `publishing.md`.
+|scripts/ |`new_minutes.py` (minutes from the template), `pdf_pages.py` (PDF pages to PNG for review), `screenshot.py` (desktop and phone screenshots of a page).
+|===
+
+Update the skill when the tooling changes, so that it keeps describing the repository as it is.
+
+== Checks
 
 [source,shell]
 ----
 python -m unittest discover -s tests -v
 ----
 
-The tests use temporary documents and a fake renderer; they do not need Docker.
-A real export remains the final check after changing the theme or templates.
+The tests use temporary documents and a fake renderer; they do not need Docker. A real render
+remains the final check after changing a theme or a template: look at the pages
+(`scripts/pdf_pages.py`) and, for the website, at screenshots of the changed pages at desktop
+and phone width (`scripts/screenshot.py`).
