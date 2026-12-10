@@ -4,3 +4,5 @@ build/**
 __pycache__/
 version.adoc
 version.adoc.tmp
+.vscode/*
+!.vscode/launch.json

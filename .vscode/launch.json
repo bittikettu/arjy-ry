@@ -1,0 +1,27 @@
+{
+    // Run and Debug (F5): starts the website's Eleventy dev server (npm start in site/) and
+    // opens the page in the browser once the server is ready. It rebuilds on save inside
+    // site/; restart it (Ctrl+Shift+F5) after editing booklets/ or header/. Stop with Shift+F5.
+    // The booklet PDFs under /julkaisut/ come from build/: render them first if you need them.
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Verkkosivut: esikatselu",
+            "type": "node",
+            "request": "launch",
+            "cwd": "${workspaceFolder}/site",
+            "runtimeExecutable": "npm",
+            "runtimeArgs": ["start"],
+            "console": "internalConsole",
+            "outputCapture": "std",
+            "skipFiles": ["<node_internals>/**"],
+            "serverReadyAction": {
+                "action": "openExternally",
+                // Eleventy prints "[11ty] Server at http://localhost:8080/"; the port moves on
+                // when 8080 is taken, so the address is read from the output.
+                "pattern": "Server at (https?://\\S+)",
+                "uriFormat": "%s"
+            }
+        }
+    ]
+}
