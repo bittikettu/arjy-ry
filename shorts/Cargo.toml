@@ -1,7 +1,8 @@
-# Ärjy ry shorts: one shared kit (brand styling, brand media, the command line) and one
-# crate per video under videos/. Every folder in videos/ is a member automatically.
+# Ärjy ry shorts: one shared kit (brand styling, brand media, the command line), one crate
+# per video under videos/ and one per printed page under prints/. Every folder in videos/
+# and prints/ is a member automatically.
 [workspace]
-members = ["kit", "videos/*"]
+members = ["kit", "videos/*", "prints/*"]
 resolver = "3"
 
 [workspace.package]

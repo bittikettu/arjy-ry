@@ -1,6 +1,7 @@
 # Ärjy ry shorts
 
-Videos of Ärjy ry (portrait shorts at 1080x1920 and landscape 4K at 3840x2160, 30 fps), made in code with
+Videos of Ärjy ry (portrait shorts at 1080x1920 and landscape 4K at 3840x2160, 30 fps) and
+printed pages (A4 at 300 dpi), made in code with
 [fframes](https://github.com/dmtrKovalenko/fframes) and rendered with Skia on the GPU (Vulkan).
 Every video shares one brand kit, so they all look like the graphical guide
 (`booklets/graafinen-ohjeisto`).
@@ -12,7 +13,8 @@ Every video shares one brand kit, so they all look like the graphical guide
 | `kit/licenses/` | licences of the brand fonts (SIL OFL) |
 | `assets/` | 3D models: `evo_max_4t.glb`, the Autel EVO Max 4T drone |
 | `videos/<name>/` | one video: its scenes in `src/`, its own media (music, footage) in `media/` |
-| `out/` | rendered videos, `out/<name>.mp4` (not in git) |
+| `prints/<name>/` | one printed page: a single-frame fframes "video" on the A4 canvas |
+| `out/` | rendered videos and pages, `out/<name>.mp4` and `out/<name>.png` (not in git) |
 
 ## The kit
 
@@ -27,8 +29,8 @@ Every video shares one brand kit, so they all look like the graphical guide
 | `motion` | typing, ramps, easing, beats |
 | `run` | the command line: `render`, `preview`, `frame`, `strip`, `inspect`, `timeline`, `audio`, ... |
 
-`kit::PORTRAIT` (1080x1920) and `kit::LANDSCAPE` (1920x1080) are the two canvases a video
-draws on. A 4K video draws on `LANDSCAPE` and scales it 2x with the SVG `viewBox`, so type
+`kit::PORTRAIT` (1080x1920), `kit::LANDSCAPE` (1920x1080) and `kit::A4` (1240x1754, A4 at
+150 units per inch) are the canvases a video or page draws on. A 4K video draws on `LANDSCAPE` and scales it 2x with the SVG `viewBox`, so type
 sizes stay the same and everything is rendered sharp at full resolution.
 
 A video's `main.rs` combines the brand media with its own and hands the video to the kit:
@@ -78,6 +80,17 @@ website's front page: text on the left, the badge and its radar on the right. In
 the heading stands under the corner badge and the drone flies down a column of task cards.
 It uses `esittely`'s library for the texts and cues and its `media/` folder for the music.
 
+## Prints
+
+### `esite`: brochure (one A4 page)
+
+The badge on its radar with the drone over it, the name, the website's lead, the three
+tasks as waypoint cards, the call to join with a QR code to the membership page, and the
+website address. Texts come from the website's front page (`site/src/index.njk`) and the
+introduction's `copy.rs`; when those change, update `prints/esite/src/page.rs` to match.
+The page is dark to the edges like the videos: print it on a printer that prints to the
+edge, or at a print shop. It renders to `out/esite.png`, 2480x3508 px (300 dpi).
+
 ### A new video
 
 1. Copy `videos/esittely` to `videos/<name>` (the folder name is the package name).
@@ -100,9 +113,10 @@ $env:PATH = "$env:FFMPEG_DIR\bin;$env:PATH"
 ## Render
 
 ```powershell
-.\render.ps1                  # every video into out\<name>.mp4
+.\render.ps1                  # every video into out\<name>.mp4, every page into out\<name>.png
 .\render.ps1 esittely         # one video
 .\render.ps1 esittely-4k      # the 4K landscape version (about 40 s to render)
+.\render.ps1 esite            # the brochure, out\esite.png
 .\render.ps1 esittely -Draft  # half resolution, fast
 ```
 

@@ -40,6 +40,9 @@ pub struct Canvas {
 pub const PORTRAIT: Canvas = Canvas { width: 1080., height: 1920. };
 /// A landscape video: 1920x1080 units (render it at 3840x2160 for 4K).
 pub const LANDSCAPE: Canvas = Canvas { width: 1920., height: 1080. };
+/// An A4 page (210x297 mm) at 150 units per inch: render it 2x for 300 dpi print
+/// (2480x3508 px). A typographic point is 150 / 72 units.
+pub const A4: Canvas = Canvas { width: 1240., height: 1754. };
 
 /// Shorts are portrait 1080x1920 at 30 fps.
 pub const WIDTH: usize = 1080;

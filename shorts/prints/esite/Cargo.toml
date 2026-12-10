@@ -1,0 +1,12 @@
+[package]
+name = "esite"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "Ärjy ry brochure, one A4 page"
+
+[dependencies]
+esittely = { path = "../../videos/esittely" }
+kit.workspace = true
+fframes.workspace = true
+qrcode = { version = "0.14", default-features = false }
