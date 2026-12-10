@@ -254,7 +254,7 @@ or after adding a new page folder.
 |src/_data/ |`site.js` (site facts; contact details from `header/yhteystiedot.adoc`; social links), `nav.js` (main menu), `build.js` (version for the footer).
 |src/_includes/layouts/ |`base.njk` (head, header, footer), `page.njk`, `post.njk`.
 |src/assets/css/site.css |The whole web theme: brand tokens, layout, Asciidoctor output, inline roles.
-|src/assets/img/ |Web images made by `scripts/make-images.py`. `signal/` holds Signal's official logo, unmodified, with its usage rules in `README.txt`.
+|src/assets/img/ |Web images made by `scripts/make-images.py`. `drone-wireframe.svg`, the drone behind the front page's logo, is drawn from `shorts/assets/evo_max_4t.glb` by `scripts/make-drone-wireframe.py`, which needs the https://github.com/wrong-nebula/sculta[Sculta] CLI. `signal/` holds Signal's official logo, unmodified, with its usage rules in `README.txt`.
 |eleventy.config.js |AsciiDoc support (Asciidoctor.js), fonts, booklet PDFs, date filters, the news collection.
 |===
 
