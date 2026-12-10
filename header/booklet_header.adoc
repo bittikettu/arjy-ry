@@ -1,0 +1,9 @@
+// Booklets and guides: include after the title, author and revision lines and :root:.
+include::common.adoc[]
+:doctype: book
+:pdf-theme: arjy
+:toc:
+:toclevels: 2
+:sectnums!:
+:title-page:
+:title-logo-image: image:{root}/img/arjy-logo.png[pdfwidth=62%,align=center]

@@ -1,0 +1,39 @@
+# Ärjy ry meeting minutes (pöytäkirja / muistio): article layout, running header with logo.
+extends: arjy
+
+page:
+  margin: [26mm, 20mm, 24mm, 22mm]
+
+heading:
+  h1-font-size: 26
+  h2-font-size: 15
+  h2-border-width: [0, 0, 1, 0]
+  h3-font-size: 12.5
+  margin-top: 12
+  margin-bottom: 5
+
+header:
+  height: 18mm
+  padding: [0, 0, 4, 0]
+  line-height: 1
+  border-color: $arjy-cyan
+  border-width: 1
+  font-family: JetBrains Mono
+  font-size: 7.5
+  font-color: $arjy-olive
+  vertical-align: bottom
+  columns: <45% =35% >20%
+  recto:
+    left:
+      content: '{document-title}'
+    center:
+      content: '{docdate}'
+    right:
+      content: image:../img/arjy-logo-small.png[pdfwidth=12mm]
+  verso:
+    left:
+      content: $header-recto-left-content
+    center:
+      content: $header-recto-center-content
+    right:
+      content: $header-recto-right-content

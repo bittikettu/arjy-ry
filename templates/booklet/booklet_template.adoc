@@ -1,0 +1,47 @@
+= Ärjy ry: Esitteen otsikko
+Ärjy ry — Etelä-Pohjanmaa Support Squad
+v1.0, YYYY-MM-DD
+:root: ../..
+include::{root}/header/booklet_header.adoc[]
+
+// Kopioi tämä tiedosto: booklets/<nimi>/<nimi>.adoc. Pidä :root: muodossa ../..
+// Kuvat samaan kansioon: image::kuva.jpg[]
+// Ilman sivunvaihtoa lukujen välissä: :pdf-theme: arjy-compact (include-rivin jälkeen).
+
+== Johdanto
+
+Ärjy ry tukee drone- ja taktiikkahankintoja Etelä-Pohjanmaalla.
+Tavoitteenamme on vahvistaa paikallista valmiutta ja teknologista osaamista.
+
+=== Alaotsikko
+
+Leipäteksti on Inter-fonttia. Otsikot ovat Barlow Condensed -fonttia ja
+kansilehden pääotsikko stensiilifonttia. Linkit näkyvät näin:
+https://example.org[esimerkkilinkki].
+
+TIP: Vinkki, huomautus ja varoitus erottuvat leipätekstistä.
+
+== Toiminta
+
+[cols="2,3,1",options="header"]
+|===
+|Kohde |Kuvaus |Määrä
+|Droonit |Tiedustelu- ja koulutuskäyttö |4
+|Kalusto |Akut, laturit, varaosat |12
+|===
+
+.Tekninen tieto
+----
+UAV_RECON // ALT: 242m AGL // 62°45'41"N 22°51'08"E // STAT: OK
+----
+
+[sidebar]
+.Tue toimintaa
+--
+Kerro tässä, miten toimintaa voi tukea.
+--
+
+[quote,Ärjy ry]
+____
+Lainaus tai tunnuslause.
+____

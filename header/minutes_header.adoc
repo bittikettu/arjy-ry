@@ -1,0 +1,4 @@
+// Meeting minutes: include after the title line and :root:.
+include::common.adoc[]
+:doctype: article
+:pdf-theme: arjy-minutes

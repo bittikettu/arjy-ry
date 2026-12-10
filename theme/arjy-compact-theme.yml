@@ -1,0 +1,6 @@
+# Booklet variant without a page break before each chapter.
+extends: arjy
+
+heading:
+  chapter:
+    break-before: auto

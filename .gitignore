@@ -1,0 +1,4 @@
+*.xml
+*.pdf
+build/**
+__pycache__/

@@ -1,0 +1,19 @@
+// Shared document attributes. The including document must define :root:
+// as the relative path from its own directory to the repository root.
+:encoding: utf-8
+:lang: fi
+:pdf-themesdir: {docdir}/{root}/theme
+:sectanchors:
+:figure-caption: Kuva
+:table-caption: Taulukko
+:example-caption: Esimerkki
+:toc-title: Sisällys
+:note-caption: Huom
+:tip-caption: Vinkki
+:important-caption: Tärkeää
+:warning-caption: Varoitus
+:caution-caption: Huomio
+:version-label: Versio
+:last-update-label: Päivitetty
+:appendix-caption: Liite
+:chapter-signifier!:

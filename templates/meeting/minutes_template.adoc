@@ -1,0 +1,118 @@
+= Hallituksen kokous N/YYYY — pöytäkirja
+:root: ../..
+include::{root}/header/minutes_header.adoc[]
+:docdate: YYYY-MM-DD
+
+// Kopioi tämä tiedosto: meetings/YYYY/YYYY-MM-DD_<kokous>.adoc
+// (esim. meetings/2026/2026-12-10_hallitus.adoc). Pidä :root: muodossa ../..
+// Merkitse käsittelemättä jäänyt asia: Ei käsitelty.
+
+[cols="1h,4",frame=none,grid=rows]
+|===
+|Aika |pp.kk.vvvv klo hh.mm–hh.mm
+|Paikka |
+|Läsnä |Etunimi Sukunimi (puheenjohtaja), Etunimi Sukunimi (sihteeri),
+|Poissa |
+|===
+
+== 1 § Kokouksen avaus
+
+Puheenjohtaja avasi kokouksen klo hh.mm.
+
+== 2 § Kokouksen laillisuus ja päätösvaltaisuus
+
+Todettiin kokous laillisesti koolle kutsutuksi ja päätösvaltaiseksi.
+
+== 3 § Pöytäkirjantarkastajien valinta
+
+Pöytäkirjantarkastajiksi valittiin ... ja ...
+
+== 4 § Esityslistan hyväksyminen
+
+Hyväksyttiin esityslista kokouksen työjärjestykseksi.
+
+== 5 § Edellisen kokouksen pöytäkirja ja avoimet toimenpiteet
+
+// Käy läpi edellisen pöytäkirjan Toimenpiteet-taulukko ja päivitä tilat.
+// Erota aiemmat päätökset tämän kokouksen päätöksistä päivämäärällä tai linkillä.
+
+== 6 § Talous
+
+// Tilin saldo, laskut, avustukset ja lahjoitukset.
+
+[[paatos-YYYY-MM-DD-01]]
+*Päätös:* ...
+
+== 7 § Hankinnat
+
+// Drone- ja kalustohankinnat: kohde, hinta, toimittaja, vastaanottaja.
+
+[cols="3,1,2,2",options="header"]
+|===
+|Hankinta |Hinta (€) |Toimittaja |Vastaanottaja
+| | | |
+|===
+
+*Päätös:* ...
+
+== 8 § Jäsenasiat
+
+== 9 § Muut asiat
+
+== 10 § Seuraava kokous
+
+Seuraava kokous pidetään pp.kk.vvvv klo hh.mm, paikka.
+
+== 11 § Kokouksen päättäminen
+
+Puheenjohtaja päätti kokouksen klo hh.mm.
+
+== Toimenpiteet
+
+// Yksi vastuuhenkilö ja määräpäivä per rivi. Tilat: [.open]#Avoin#,
+// [.waiting]#Odottaa#, [.blocked]#Estynyt#, [.done]#Valmis#.
+[cols="5a,2,2,1",options="header"]
+|===
+|Toimenpide |Vastuuhenkilö |Määräpäivä |Tila
+| | | |[.open]#Avoin#
+|===
+
+== Allekirjoitukset
+
+[cols="1,1",frame=none,grid=none]
+|===
+a|{nbsp}
+
+{nbsp}
+
++++______________________________+++ +
+Puheenjohtaja
+a|{nbsp}
+
+{nbsp}
+
++++______________________________+++ +
+Sihteeri
+
+a|{nbsp}
+
+{nbsp}
+
+Pöytäkirja tarkastettu ja hyväksytty
+
++++______________________________+++ +
+Pöytäkirjantarkastaja
+a|{nbsp}
+
+{nbsp}
+
+{nbsp}
+
++++______________________________+++ +
+Pöytäkirjantarkastaja
+|===
+
+[appendix]
+== Liitteet
+
+// Luettele liitteet tai kirjoita: Ei liitteitä.
