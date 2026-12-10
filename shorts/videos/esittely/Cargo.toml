@@ -1,0 +1,10 @@
+[package]
+name = "esittely"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "Ärjy ry introduction short"
+
+[dependencies]
+kit.workspace = true
+fframes.workspace = true

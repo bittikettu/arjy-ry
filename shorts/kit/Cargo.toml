@@ -1,0 +1,18 @@
+[package]
+name = "kit"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "Ärjy ry brand kit for the shorts: palette, typography, HUD, radar, badge, drone and the command line"
+
+[dependencies]
+fframes.workspace = true
+fframes_skia_renderer.workspace = true
+fframes_native_player.workspace = true
+
+# Windows links a prebuilt FFmpeg with its own codecs; elsewhere build in x264.
+[target.'cfg(not(windows))'.dependencies]
+fframes = { version = "=1.4.4", features = ["h264", "libav-agree-gpl"] }
+
+[lib]
+doctest = false

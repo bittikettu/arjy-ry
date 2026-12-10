@@ -1,0 +1,14 @@
+/target
+/out/
+*.mp4
+!media/*.mp4
+frames/
+strip.png
+onion.png
+*.wav
+!media/*.wav
+test_render/
+
+# Music from Pixabay: its licence allows using it in the videos but not sharing the file
+# itself. Download it as the README says.
+videos/esittely/media/arctsound-suspense-dark-647921.mp3
