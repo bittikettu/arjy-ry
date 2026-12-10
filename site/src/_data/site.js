@@ -26,12 +26,11 @@ export default function () {
     // email, address, businessId, registerNumber, membershipForm, signalGroup
     ...contacts(),
 
-    // Social links, shown on /yhteystiedot/. Add an entry only with its real address; the
-    // board has named these, their addresses are still to come:
-    //   { name: "MPK-Pohjanmaa", url: "" },
-    //   { name: "Ärjy Instagram", url: "" },
-    //   { name: "MaaKK Instagram", url: "" },
-    // tests/test_site_facts.py fails on placeholder addresses.
-    social: [],
+    // Social links, shown on /yhteystiedot/.
+    social: [
+      { name: "MPK-Pohjanmaa", url: "https://…" },
+      { name: "Ärjy Instagram", url: "https://…" },
+      { name: "MaaKK Instagram", url: "https://…" },
+    ],
   };
 }

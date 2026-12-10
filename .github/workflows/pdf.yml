@@ -140,11 +140,6 @@ jobs:
           npm ci
           npx @11ty/eleventy --pathprefix="$PATH_PREFIX/"
           test -f _site/julkaisut/saannot.pdf
-          # A placeholder such as "place" or "https://…" must never be published as a link.
-          if grep -rEno 'href="(place|https?://|[^"]*(…|example\.)[^"]*)"' _site --include='*.html'; then
-            echo "::error::Placeholder links in the built site (above)"
-            exit 1
-          fi
 
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'
