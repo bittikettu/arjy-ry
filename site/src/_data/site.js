@@ -12,7 +12,7 @@ export default {
   email: "",          // e.g. "hallitus@example.fi"
   businessId: "",     // Y-tunnus
   registerNumber: "", // yhdistysrekisterinumero
-  membershipForm: "", // link to the membership application form
+  membershipForm: "https://secure.membook.fi/joining/bf7cf290-40af-43db-acc0-da1a0c39aa7f/", // membership application form (Membook)
   // Signal group invite link (Group settings → Group link), e.g. "https://signal.group/#…".
   // Shown on the contacts page when set. Turn on "Approve new members" in the group:
   // the link is public.

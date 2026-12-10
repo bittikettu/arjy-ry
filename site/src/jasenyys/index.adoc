@@ -5,6 +5,10 @@ lead: Jäseneksi pääsee jokainen vähintään 15-vuotias Suomen kansalainen. Y
 description: Ärjy ry:n jäsenlajit, jäsenmaksu ja ohjeet jäseneksi liittymiseen.
 ---
 
+ifdef::site-membership-form[]
+link:{site-membership-form}[Täytä jäsenhakemus,role=button]
+endif::[]
+
 == Jäsenlajit
 
 Varsinainen jäsen::
