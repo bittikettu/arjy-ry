@@ -62,6 +62,39 @@ class WorkflowTests(unittest.TestCase):
         (self.root / "meetings/new.adoc").write_text("= New\n")
         self.assertIn(":git-version: v1.0-dirty\n", generate(), "untracked file marks dirty")
 
+    def test_no_meetings_builds_booklets(self):
+        launcher, generator = self.fake_renderer()
+        for name in ["saannot", "esite"]:
+            booklet = self.root / f"booklets/{name}/{name}.adoc"
+            booklet.parent.mkdir(parents=True)
+            booklet.write_text(f"= {name}\n")
+        out = self.run_cmake("-S", ".", "-B", "output", *generator,
+                             f"-DASCIIDOCTOR_PDF_EXECUTABLE={launcher}")
+        self.assertIn("No meeting minutes found", out)
+        self.assertIn("0 selected by MEETING, 2 booklets", out)
+        self.run_cmake("--build", "output", "--target", "booklet-saannot")
+        self.assertEqual([Path(p).name for p in self.renders()], ["saannot.pdf"])
+        self.run_cmake("--build", "output")
+        self.assertEqual(sorted(Path(p).name for p in self.renders()),
+                         ["esite.pdf", "saannot.pdf"], "default build renders the booklets once")
+        self.run_cmake("--build", "output", "--target", "meeting-pdf")
+        self.run_cmake("--build", "output", "--target", "verify")
+        # An explicit year must still have minutes.
+        self.run_cmake("-S", ".", "-B", "year", "-DYEAR=2030",
+                       f"-DASCIIDOCTOR_PDF_EXECUTABLE={launcher}", ok=False)
+
+    def test_selected_booklet_is_not_built_twice(self):
+        launcher, generator = self.fake_renderer()
+        booklet = self.root / "booklets/saannot/saannot.adoc"
+        booklet.parent.mkdir(parents=True)
+        booklet.write_text("= Säännöt\n")
+        self.run_cmake("-S", ".", "-B", "output", *generator,
+                       "-DMEETING=booklets/saannot/saannot.adoc",
+                       f"-DASCIIDOCTOR_PDF_EXECUTABLE={launcher}")
+        self.run_cmake("--build", "output")
+        self.run_cmake("--build", "output", "--target", "booklet-pdf")
+        self.assertEqual(len(self.renders()), 1)
+
     def test_select_document_by_path(self):
         launcher = shutil.which("cmake")  # any existing program; nothing is built
         out = self.run_cmake("-S", ".", "-B", "output",
@@ -71,8 +104,10 @@ class WorkflowTests(unittest.TestCase):
         self.run_cmake("-S", ".", "-B", "missing", "-DMEETING=booklets/none.adoc",
                        f"-DASCIIDOCTOR_PDF_EXECUTABLE={launcher}", ok=False)
 
-    def test_build_multiple_outputs_and_dependencies(self):
-        # The stub checks build orchestration; a real Docker export is tested separately.
+    def fake_renderer(self):
+        """A stub asciidoctor-pdf that writes a minimal PDF and logs each render.
+
+        Returns the launcher and the CMake generator arguments."""
         renderer = self.root / "renderer.py"
         renderer.write_text('''import pathlib, sys
 root = pathlib.Path(__file__).parent
@@ -93,6 +128,15 @@ with (root / "renders.log").open("a") as log:
             launcher.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{renderer}" "$@"\n')
             launcher.chmod(0o755)
             generator = []
+        return launcher, generator
+
+    def renders(self):
+        log = self.root / "renders.log"
+        return log.read_text().splitlines() if log.exists() else []
+
+    def test_build_multiple_outputs_and_dependencies(self):
+        # The stub checks build orchestration; a real Docker export is tested separately.
+        launcher, generator = self.fake_renderer()
         for date in ["2026-11-05", "2026-11-12"]:
             note = self.root / f"meetings/2026/{date}_hallitus.adoc"
             note.parent.mkdir(parents=True, exist_ok=True)

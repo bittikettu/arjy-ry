@@ -7,16 +7,28 @@ set(ARJY_FORCE_DOCKER OFF CACHE BOOL "Use Docker even if asciidoctor-pdf is inst
 # Meeting minutes are named meetings/YYYY/YYYY-MM-DD_<meeting>.adoc; other .adoc files there are includes.
 set(ARJY_DATE_GLOB "[0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9]*.adoc")
 
+set(SOURCES "")
 if(MEETING STREQUAL "all")
+  # No meetings yet is fine: the build still has the booklets. An explicit YEAR must match.
+  set(year_given "${YEAR}")
   if(NOT YEAR)
-    file(GLOB YEARS RELATIVE "${CMAKE_SOURCE_DIR}/meetings" "${CMAKE_SOURCE_DIR}/meetings/2[0-9][0-9][0-9]")
+    # CONFIGURE_DEPENDS: the first year folder created later triggers a reconfigure.
+    file(GLOB YEARS CONFIGURE_DEPENDS RELATIVE "${CMAKE_SOURCE_DIR}/meetings"
+      "${CMAKE_SOURCE_DIR}/meetings/2[0-9][0-9][0-9]")
     list(SORT YEARS ORDER DESCENDING)
-    if(NOT YEARS)
-      message(FATAL_ERROR "No meeting years found")
+    if(YEARS)
+      list(GET YEARS 0 YEAR)
     endif()
-    list(GET YEARS 0 YEAR)
   endif()
-  file(GLOB SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/meetings/${YEAR}/${ARJY_DATE_GLOB}")
+  if(YEAR)
+    file(GLOB SOURCES CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/meetings/${YEAR}/${ARJY_DATE_GLOB}")
+  endif()
+  if(NOT SOURCES)
+    if(year_given)
+      message(FATAL_ERROR "No meeting minutes in meetings/${YEAR}")
+    endif()
+    message(STATUS "No meeting minutes found; building the booklets only")
+  endif()
 elseif(MEETING MATCHES "\\.adoc$")
   get_filename_component(SOURCES "${MEETING}" ABSOLUTE BASE_DIR "${CMAKE_SOURCE_DIR}")
   if(NOT EXISTS "${SOURCES}")
@@ -35,9 +47,13 @@ else()
     endif()
   endforeach()
 endif()
-if(NOT SOURCES)
-  message(FATAL_ERROR "No documents match the selection: MEETING=${MEETING}, YEAR=${YEAR}")
+if(NOT SOURCES AND NOT MEETING STREQUAL "all")
+  message(FATAL_ERROR "No documents match the selection: MEETING=${MEETING}")
 endif()
+
+# Booklets: every booklets/<name>/*.adoc is a document of its own, as in the CI render.
+file(GLOB BOOKLETS CONFIGURE_DEPENDS "${CMAKE_SOURCE_DIR}/booklets/*/*.adoc")
+list(SORT BOOKLETS)
 
 find_program(ASCIIDOCTOR_PDF_EXECUTABLE asciidoctor-pdf)
 if(ASCIIDOCTOR_PDF_EXECUTABLE AND NOT ARJY_FORCE_DOCKER)
@@ -105,11 +121,20 @@ add_custom_target(git-version
     -P "${CMAKE_SOURCE_DIR}/cmake/arjy_tools.cmake"
   BYPRODUCTS "${ARJY_VERSION_FILE}" VERBATIM)
 
-set(PDFS "")
-foreach(source IN LISTS SOURCES)
+# Adds the render rule for one document, once, and returns its PDF path in result.
+# A booklet chosen with MEETING=path is both selected and a booklet: it gets one rule.
+function(arjy_pdf source result)
   get_filename_component(name "${source}" NAME_WE)
-  file(RELATIVE_PATH relative "${CMAKE_SOURCE_DIR}" "${source}")
   set(pdf "${CMAKE_BINARY_DIR}/${name}.pdf")
+  set(${result} "${pdf}" PARENT_SCOPE)
+  get_property(owner GLOBAL PROPERTY "ARJY_PDF_${name}")
+  if(owner STREQUAL source)
+    return()
+  elseif(owner)
+    message(FATAL_ERROR "Two documents render to ${name}.pdf: ${owner} and ${source}")
+  endif()
+  set_property(GLOBAL PROPERTY "ARJY_PDF_${name}" "${source}")
+  file(RELATIVE_PATH relative "${CMAKE_SOURCE_DIR}" "${source}")
   arjy_includes("${source}" "" includes)
   # Reconfigure when includes change so newly introduced dependencies are discovered.
   set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS ${includes})
@@ -125,13 +150,51 @@ foreach(source IN LISTS SOURCES)
       -P "${CMAKE_SOURCE_DIR}/cmake/arjy_tools.cmake"
     WORKING_DIRECTORY "${CMAKE_SOURCE_DIR}"
     COMMENT "Rendering ${name}.pdf" VERBATIM)
-  list(APPEND PDFS "${pdf}")
+endfunction()
+
+# Targets:
+#   meeting-pdf          the selected minutes (none when there are no meetings yet)
+#   booklet-pdf          every booklet
+#   booklet-<name>       one booklet, e.g. booklet-saannot
+#   verify               checks the PDFs of the default build
+# The default build is the selected minutes, plus the booklets when MEETING=all; with a
+# single document selected, the booklets are built only on request.
+set(MEETING_PDFS "")
+foreach(source IN LISTS SOURCES)
+  arjy_pdf("${source}" pdf)
+  list(APPEND MEETING_PDFS "${pdf}")
 endforeach()
-add_custom_target(verify DEPENDS ${PDFS}
-  COMMAND "${CMAKE_COMMAND}" -DARJY_CMD=check "-DARJY_PDFS=${PDFS}"
-    -P "${CMAKE_SOURCE_DIR}/cmake/arjy_tools.cmake" VERBATIM)
+add_custom_target(meeting-pdf ALL DEPENDS ${MEETING_PDFS})
+
+set(BOOKLET_PDFS "")
+foreach(source IN LISTS BOOKLETS)
+  arjy_pdf("${source}" pdf)
+  list(APPEND BOOKLET_PDFS "${pdf}")
+  get_filename_component(name "${source}" NAME_WE)
+  add_custom_target("booklet-${name}" DEPENDS "${pdf}")
+  add_dependencies("booklet-${name}" git-version)
+endforeach()
+set(DEFAULT_PDFS ${MEETING_PDFS})
+if(MEETING STREQUAL "all")
+  add_custom_target(booklet-pdf ALL DEPENDS ${BOOKLET_PDFS})
+  list(APPEND DEFAULT_PDFS ${BOOKLET_PDFS})
+else()
+  add_custom_target(booklet-pdf DEPENDS ${BOOKLET_PDFS})
+endif()
+add_dependencies(meeting-pdf git-version)
+add_dependencies(booklet-pdf git-version)
+list(LENGTH MEETING_PDFS meeting_count)
+list(LENGTH BOOKLET_PDFS booklet_count)
+message(STATUS "Documents: ${meeting_count} selected by MEETING, ${booklet_count} booklets")
+
+if(DEFAULT_PDFS)
+  add_custom_target(verify DEPENDS ${DEFAULT_PDFS}
+    COMMAND "${CMAKE_COMMAND}" -DARJY_CMD=check "-DARJY_PDFS=${DEFAULT_PDFS}"
+      -P "${CMAKE_SOURCE_DIR}/cmake/arjy_tools.cmake" VERBATIM)
+else()
+  add_custom_target(verify COMMAND "${CMAKE_COMMAND}" -E echo "No documents to verify" VERBATIM)
+endif()
 add_dependencies(verify git-version)
-add_custom_target(meeting-pdf ALL DEPENDS verify)
 add_custom_target(meetings
   COMMAND "${CMAKE_COMMAND}" -DARJY_CMD=list "-DARJY_ROOT=${CMAKE_SOURCE_DIR}"
     -P "${CMAKE_SOURCE_DIR}/cmake/arjy_tools.cmake" VERBATIM)

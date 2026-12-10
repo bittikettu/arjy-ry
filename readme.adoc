@@ -311,14 +311,22 @@ Dockerfile; use Docker on hosts without them.
 
 [source,shell]
 ----
+cmake -S . -B build                          # minutes of the latest year and all booklets
+cmake --build build
+cmake --build build --target booklet-saannot # one booklet
 cmake -S . -B build -DMEETING=2027-01-14
 cmake --build build --target meeting-pdf
 cmake --build build --target meetings        # list minutes
-cmake -S . -B build -DMEETING=booklets/saannot/saannot.adoc
 ----
 
+Targets: `meeting-pdf` (the minutes `MEETING` selects), `booklet-pdf` (every
+`booklets/<name>/*.adoc`), `booklet-<name>` (one booklet) and `verify` (checks the PDFs of the
+default build). The default build is `meeting-pdf`, plus `booklet-pdf` when `MEETING` is
+`all`; with one document selected, build the booklets by naming their target.
+
 `MEETING` accepts a date, `all` (latest year, or `-DYEAR=2027`), a filename substring or a path
-to an `.adoc` file. `-DARJY_FORCE_DOCKER=ON` selects Docker explicitly. The build tracks
+to an `.adoc` file. With no minutes yet, `all` builds the booklets only; an explicit `YEAR`
+without minutes is an error. `-DARJY_FORCE_DOCKER=ON` selects Docker explicitly. The build tracks
 sources, local includes, themes, headers and images, and checks each output for a PDF
 signature. That is a file check, not a layout check: look at the PDF before distributing it.
 
