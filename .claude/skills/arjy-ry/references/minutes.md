@@ -40,8 +40,8 @@ Without `--agenda` the file starts as the minutes.
 ## Writing the agenda
 
 - Title: `= Hallituksen kokous N/YYYY — {asiakirja}`. Fill Aika and Paikka, the proposed
-  pöytäkirjantarkastajat in `:tarkastaja1:` / `:tarkastaja2:`, and § 5 from the previous
-  minutes' open actions.
+  pöytäkirjantarkastajat in `:tarkastaja1:` / `:tarkastaja2:`. § 5 already lists the previous
+  minutes' open actions (the script carries them); check the list.
 - An item to decide: a short presentation (selostus), then a description list with its anchor:
   `[#paatos-{docdate}-NN]`, `Esitys::` the proposal in the present passive ("Hyväksytään …") and
   `Päätös::` the decision as it will read if the proposal passes, in the past tense
@@ -118,17 +118,34 @@ the chair and secretary and checked by the two pöytäkirjantarkastajat.
   into an inline anchor inside the paragraph. Refer to it with `<<paatos-{docdate}-01>>` in
   the same file, or by date and § in another.
 - Purchases (§ Hankinnat) go in the table: item, price in euros, supplier, recipient.
+- Member matters (§ Jäsenasiat) carry no personal data: the repository is public. Record
+  counts by membership type and refer to the member register ("Hyväksyttiin 3 uutta jäsentä
+  jäsenrekisteriin kirjattujen hakemusten mukaisesti"). No names or reasons for applications,
+  resignations, warnings or expulsions (bylaws § 7); those stay in the register. If a user
+  writes a name there, point this out and suggest the count form.
 - An item not discussed: write `Ei käsitelty.` Do not delete the heading.
 - Unknown facts (names, sums, times) stay as the template's placeholders and are reported to
   the user; never guess a name or an amount.
+
+## Decision register (päätösluettelo)
+
+`scripts/decisions.py YEAR` collects every anchored decision of the year's minutes into
+`build/paatokset-YEAR.adoc` (meeting, §, item, decision; attributes such as `{tarkastaja1}`
+resolved), rendered with `create-book-pdf.bat build\paatokset-YEAR.adoc`. Files still marked
+`:esityslista:` are skipped. It exits with 1 and lists the problems when a decision has no
+anchor or no `Päätös::`, a `Päätös::` is still `...`, or an anchor repeats: run it with
+`--check` after writing minutes. CI renders the register for every year into the workflow
+artifact; like the minutes, it is not published on the website. Never edit the generated
+file: correct the minutes.
 
 ## Action items (Toimenpiteet)
 
 - One row per action: what, one owner, due date, status.
 - Status roles: `[.open]#Avoin#`, `[.waiting]#Odottaa#`, `[.blocked]#Estynyt#`, `[.done]#Valmis#`.
-- At the next meeting, § 5 goes through the previous minutes' table: copy every action that is
-  not Valmis into the new table and update its status. The script prints the previous file
-  for this. Do not edit the old minutes' table; the new minutes record the new state.
+- At the next meeting, § 5 goes through the previous minutes' table. `new_minutes.py` copies
+  every action that is not Valmis into § 5 (as a list) and the new table; update their status
+  in the new table at the meeting. It warns when the previous file is still an agenda. Do not
+  edit the old minutes' table; the new minutes record the new state.
 
 ## Attachments (Liitteet)
 

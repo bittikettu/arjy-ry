@@ -140,8 +140,8 @@ header makes it the agenda: the title reads "esityslista", and the attendance ro
 action table and the signatures are hidden. Deleting that line makes it the minutes.
 
 . Before the meeting, create the agenda and send its PDF with the notice, at least three days
-  ahead (bylaws § 9). The skill's script fills in the date and the number, and names the
-  previous minutes, whose open actions go to § 5:
+  ahead (bylaws § 9). The skill's script fills in the date and the number, and copies the
+  previous minutes' open actions (status not Valmis) into § 5 and the action table:
 +
 [source,shell]
 ----
@@ -167,9 +167,17 @@ attribute form `[#…]`: in the `[[…]]` form an attribute is not resolved, and
 up inside the text. Commit the agenda as sent.
 . At the meeting, delete `:esityslista:`, fill in the attendees, and correct each `Päätös::`
   where the meeting decided otherwise than proposed.
-. Give each action one owner, a due date and a status. Carry the open actions of the previous
-  minutes to § 5 and the new action table.
+. Give each action one owner, a due date and a status, and update the status of the actions
+  carried from the previous minutes.
 . Mark items that were not discussed `Ei käsitelty`, then commit the source.
+. Check the decisions and, when needed, render the year's decision register (päätösluettelo):
++
+[source,shell]
+----
+python .claude/skills/arjy-ry/scripts/decisions.py 2027 --check   # problems only
+python .claude/skills/arjy-ry/scripts/decisions.py 2027           # build/paatokset-2027.adoc
+create-book-pdf.bat build\paatokset-2027.adoc
+----
 
 The signature block is shared: `header/allekirjoitukset.adoc`. A change to it shows in all
 minutes rendered after it, so change its layout, not its wording.
@@ -180,7 +188,8 @@ meeting's agenda (§§ 9, 14–18). The skill's `references/minutes.md` lists th
 Past minutes are an archive: they are not rewritten when the tooling or the template changes.
 Minutes are not published on the website. The repository is public, though, so the sources
 can be read on GitHub and the rendered PDFs are in the workflow artifacts and releases. Write
-minutes as public documents.
+minutes as public documents: member matters are recorded as counts with a reference to the
+member register, never with names or reasons.
 
 == Booklets
 
@@ -338,7 +347,7 @@ signature. That is a file check, not a layout check: look at the PDF before dist
 [cols="1m,4"]
 |===
 |test |Runs the tooling tests.
-|render |Builds the Docker image (cached between runs), renders every booklet and all minutes, and uploads them as the artifact `arjy-pdf-<version>`. The run summary lists the PDFs and their version.
+|render |Builds the Docker image (cached between runs), renders every booklet, all minutes and each year's decision register, and uploads them as the artifact `arjy-pdf-<version>`. The run summary lists the PDFs and their version.
 |site |Builds the website with the booklet PDFs and the Pages path prefix.
 |deploy |On `main`: publishes the website to GitHub Pages.
 |release |On tags: attaches all PDFs, minutes included, to a public GitHub release.
@@ -366,7 +375,7 @@ vuosikokouksesta" or "päivitä sähköposti sivuille". It contains:
 |===
 |SKILL.md |Principles (one source per fact, minutes as an archive, the bylaws decide, legal checks) and the workflow, including how to check results.
 |references/ |`minutes.md` (with the bylaws' meeting rules), `booklets.md`, `website.md`, `brand.md`, `asciidoc.md`, `publishing.md`.
-|scripts/ |`new_minutes.py` (a meeting's agenda or minutes from the template), `pdf_pages.py` (PDF pages to PNG for review), `screenshot.py` (desktop and phone screenshots of a page).
+|scripts/ |`new_minutes.py` (a meeting's agenda or minutes from the template), `decisions.py` (the year's decision register), `pdf_pages.py` (PDF pages to PNG for review), `screenshot.py` (desktop and phone screenshots of a page).
 |===
 
 Update the skill when the tooling changes, so that it keeps describing the repository as it is.

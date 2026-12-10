@@ -66,5 +66,51 @@ class MeetingTemplateTests(unittest.TestCase):
                 self.assertEqual(lines[before].strip(), "", line)
 
 
+PREVIOUS = """= Hallituksen kokous 1/2027 — {asiakirja}
+:docdate: 2027-01-14
+
+== Toimenpiteet
+
+// Tilat: [.open]#Avoin#, [.done]#Valmis#.
+[cols="5a,2,2,1",options="header"]
+|===
+|Toimenpide |Vastuuhenkilö |Määräpäivä |Tila
+|Tilaa drone |Matti |31.1.2027 |[.done]#Valmis#
+|Päivitä
+jäsenrekisteri |Liisa |15.2.2027 |[.open]#Avoin#
+|Kysy tarjous |Pekka | |[.waiting]#Odottaa#
+| | | |[.open]#Avoin#
+|===
+"""
+
+
+class CarryActionsTests(unittest.TestCase):
+    def test_open_actions_skip_done_and_empty_rows(self):
+        actions = new_minutes.open_actions(PREVIOUS)
+        self.assertEqual([a[0] for a in actions], ["Päivitä\njäsenrekisteri", "Kysy tarjous"])
+        self.assertEqual(actions[1], ["Kysy tarjous", "Pekka", "", "[.waiting]#Odottaa#"])
+
+    def test_no_table_means_no_actions(self):
+        self.assertEqual(new_minutes.open_actions("= Kokous\n\n== 1 § Avaus\n"), [])
+
+    def test_actions_go_to_item_5_and_the_table(self):
+        template = new_minutes.TEMPLATE.read_text(encoding="utf-8")
+        text = new_minutes.fill_template(template, DATE, "2", agenda=True)
+        carried = new_minutes.carry_actions(text, new_minutes.open_actions(PREVIOUS),
+                                            dt.date(2027, 1, 14))
+        item5 = carried.split("== 5 §")[1].split("== 6 §")[0]
+        self.assertIn("Edellisen kokouksen 14.1.2027 avoimet toimenpiteet:", item5)
+        self.assertIn("* Päivitä jäsenrekisteri (Liisa, 15.2.2027): [.open]#Avoin#", item5)
+        self.assertIn("* Kysy tarjous (Pekka): [.waiting]#Odottaa#", item5)
+        self.assertLess(item5.index("* Kysy tarjous"), item5.index("[#paatos-{docdate}-04]"))
+        self.assertIn("|Kysy tarjous |Pekka | |[.waiting]#Odottaa#\n| | | |[.open]#Avoin#\n",
+                      carried)
+        self.assertNotIn("Tilaa drone", carried)
+
+    def test_nothing_to_carry_leaves_text_unchanged(self):
+        text = new_minutes.fill_template(new_minutes.TEMPLATE.read_text(encoding="utf-8"), DATE)
+        self.assertEqual(new_minutes.carry_actions(text, [], DATE), text)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -74,6 +74,21 @@ jobs:
             fi
           done
 
+      - name: Render decision registers
+        # One päätösluettelo per year, from the minutes. Problems in the minutes (a decision
+        # without an anchor, a Päätös:: still "...") are warnings: they must not stop the site.
+        run: |
+          set -eu
+          for directory in meetings/[0-9][0-9][0-9][0-9]; do
+            [ -d "$directory" ] || continue
+            year=${directory##*/}
+            echo "::group::Decisions $year"
+            python3 .claude/skills/arjy-ry/scripts/decisions.py "$year" \
+              || echo "::warning::Problems in the decisions of $year: see the log"
+            sh create-book-pdf.sh "build/paatokset-$year.adoc"
+            echo "::endgroup::"
+          done
+
       - name: Version
         id: version
         run: |
@@ -125,6 +140,11 @@ jobs:
           npm ci
           npx @11ty/eleventy --pathprefix="$PATH_PREFIX/"
           test -f _site/julkaisut/saannot.pdf
+          # A placeholder such as "place" or "https://…" must never be published as a link.
+          if grep -rEno 'href="(place|https?://|[^"]*(…|example\.)[^"]*)"' _site --include='*.html'; then
+            echo "::error::Placeholder links in the built site (above)"
+            exit 1
+          fi
 
       - uses: actions/upload-pages-artifact@v3
         if: github.event_name != 'pull_request'

@@ -53,8 +53,8 @@ Päätös:: Hyväksyttiin esityslista kokouksen työjärjestykseksi.
 
 == 5 § Edellisen kokouksen pöytäkirja ja avoimet toimenpiteet
 
-// Luettele edellisen pöytäkirjan toimenpiteet, joiden tila ei ole Valmis, ja vie ne
-// päivitettyinä tämän kokouksen Toimenpiteet-taulukkoon.
+// new_minutes.py kopioi tähän ja Toimenpiteet-taulukkoon edellisen pöytäkirjan
+// toimenpiteet, joiden tila ei ole Valmis. Päivitä niiden tila kokouksessa.
 
 [#paatos-{docdate}-04]
 Esitys:: Merkitään toimenpiteiden tilanne tiedoksi.
@@ -85,10 +85,13 @@ Päätös:: ...
 == 8 § Jäsenasiat
 
 // Jäsenhakemukset ja erot. Hallitus hyväksyy jäsenet (säännöt 4 § ja 10 §).
+// Pöytäkirjat ovat julkisessa repositoriossa: älä kirjoita jäsenten tai hakijoiden nimiä
+// tai syitä. Kirjaa määrät jäsenlajeittain ja viittaa jäsenrekisteriin. Myös eroamiset,
+// erottamiset ja huomautukset (säännöt 7 §) kirjataan ilman nimeä.
 
 [#paatos-{docdate}-07]
-Esitys:: ...
-Päätös:: ...
+Esitys:: Hyväksytään N uutta jäsentä jäsenrekisteriin kirjattujen hakemusten mukaisesti.
+Päätös:: Hyväksyttiin N uutta jäsentä jäsenrekisteriin kirjattujen hakemusten mukaisesti.
 
 == 9 § Muut asiat
 
@@ -108,7 +111,7 @@ ifndef::esityslista[]
 
 // Yksi vastuuhenkilö ja määräpäivä per rivi. Tilat: [.open]#Avoin#,
 // [.waiting]#Odottaa#, [.blocked]#Estynyt#, [.done]#Valmis#.
-[cols="5a,2,2,1",options="header"]
+[cols="10a,4,4,3",options="header"]
 |===
 |Toimenpide |Vastuuhenkilö |Määräpäivä |Tila
 | | | |[.open]#Avoin#

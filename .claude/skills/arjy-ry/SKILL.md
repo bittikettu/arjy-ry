@@ -77,8 +77,11 @@ Run from the repository root.
 
 - `scripts/new_minutes.py DATE [--agenda] [--meeting hallitus] [--number N] [--title "..."]`
   creates `meetings/YYYY/DATE_<meeting>.adoc` from the template, as the agenda with `--agenda`
-  (delete its `:esityslista:` line to make it the minutes), and prints the previous minutes so
-  you can carry open actions over.
+  (delete its `:esityslista:` line to make it the minutes), and carries the previous minutes'
+  open actions into § 5 and the action table.
+- `scripts/decisions.py YEAR [--check]` writes the year's decision register
+  `build/paatokset-YEAR.adoc` from the minutes and reports decisions without an anchor or a
+  `Päätös::`; `--check` only checks.
 - `scripts/pdf_pages.py PDF OUTDIR [--scale 1.1]` renders every page of a PDF to PNG for review.
 - `scripts/screenshot.py URL OUT.png [--width 1440] [--height 2000] [--mobile]` screenshots a
   page with headless Chrome. `--mobile` renders it inside a 390 px frame, because headless
