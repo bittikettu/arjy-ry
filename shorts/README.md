@@ -99,6 +99,19 @@ edge, or at a print shop. It renders to `out/esite.png`, 2480x3508 px (300 dpi).
 
 Every folder in `videos/` is a workspace member and `render.ps1` renders it automatically.
 
+## The fframes skill for AI agents
+
+The videos and pages were made with the help of an AI coding agent (Claude Code) and its
+fframes skill: how to plan, write, check and render fframes videos. Install it from the
+repository root with
+
+```sh
+npx skills add https://fframes.studio
+```
+
+It installs the `fframes-video` skill into `.agents/skills/` and `.claude/skills/` and
+records it in `skills-lock.json`.
+
 ## Build on Windows
 
 fframes links a shared FFmpeg 9.0 build on Windows and needs LLVM for bindgen. `render.ps1`
