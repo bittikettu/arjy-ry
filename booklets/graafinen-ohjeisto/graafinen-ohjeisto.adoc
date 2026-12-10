@@ -1,0 +1,214 @@
+= Ärjy ry: Graafinen ohjeisto
+Ärjy ry — Etelä-Pohjanmaa Support Squad
+v1.0, 2026
+:root: ../..
+include::{root}/header/booklet_header.adoc[]
+:toclevels: 1
+:hash: &#35;
+:description: Brändiopas — typografia ja värimaailma (WWW & printti)
+
+// Lähde: img/typography.jpeg (Brändiopas v1.0, 2026). Päivitä tämä kirjanen, jos lähde muuttuu.
+
+== Brändiopas
+
+[.lead]
+Typografia ja värimaailma (WWW & printti).
+
+Tämä ohjeisto kokoaa Ärjy ry:n — Etelä-Pohjanmaa Support Squadin — virallisen tunnuksen,
+värit ja fontit verkkosivuja ja painotuotteita varten.
+
+=== Virallinen tunnus
+
+image::{root}/img/arjy-logo.png[Ärjy ry:n virallinen tunnus,pdfwidth=55%]
+
+[cols="1,2",options="header"]
+|===
+|Tiedosto |Käyttö
+|`img/logo.jpeg` |Alkuperäinen kuva kangasmerkistä tummalla taustalla.
+|`img/arjy-logo.png` |Pyöreä tunnus läpinäkyvällä taustalla: kannet, julisteet, verkkosivut.
+|`img/arjy-logo-small.png` |Pieni versio: ylä- ja alatunnisteet, kuvakkeet.
+|===
+:cellbgcolor!:
+
+== Värimaailma
+
+Color palette (WWW & printti). Kuusi brändiväriä; jokaisella on oma käyttötarkoituksensa.
+
+[cols="2,2,3",options="header"]
+|===
+|Väri |Arvot |Käyttö
+
+|{set:cellbgcolor:#00D2FF}
+*SÄHKÖNSININEN* +
+ELECTRIC CYAN
+|{set:cellbgcolor:#FFFFFF}
+[.telemetry]#HEX {hash}00D2FF# +
+[.telemetry]#RGB 0, 210, 255# +
+[.telemetry]#CMYK 65, 0, 0, 0#
+|Aksenttiväri, digitaaliset tehosteet, droonit, painikkeet & linkit.
+
+|{set:cellbgcolor:#4A5833}
+[.on-dark]#*Taktinen Oliivi*# +
+[.on-dark]#TACTICAL OLIVE#
+|{set:cellbgcolor:#FFFFFF}
+[.telemetry]#HEX {hash}4A5833# +
+[.telemetry]#RGB 74, 88, 51# +
+[.telemetry]#CMYK 60, 40, 80, 25#
+|Pääväri, maasto, painotuotteet, brändipinnat.
+
+|{set:cellbgcolor:#B89C6A}
+*Kojootinruskea* +
+COYOTE TAN
+|{set:cellbgcolor:#FFFFFF}
+[.telemetry]#HEX {hash}B89C6A# +
+[.telemetry]#RGB 184, 156, 106# +
+[.telemetry]#CMYK 25, 35, 65, 10#
+|Toissijainen väri, tekstit, tehosteet & hiekkasäkit.
+
+|{set:cellbgcolor:#11161B}
+[.on-dark]#*Taktinen Musta*# +
+[.on-dark]#TACTICAL BLACK#
+|{set:cellbgcolor:#FFFFFF}
+[.telemetry]#HEX {hash}11161B# +
+[.telemetry]#RGB 17, 22, 27# +
+[.telemetry]#CMYK 85, 75, 60, 80#
+|Taustaväri, WWW-tummateema, syvyys.
+
+|{set:cellbgcolor:#F4F1E6}
+*Kärpänvalkoinen* +
+WARM CREAM
+|{set:cellbgcolor:#FFFFFF}
+[.telemetry]#HEX {hash}F4F1E6# +
+[.telemetry]#RGB 244, 241, 230# +
+[.telemetry]#CMYK 5, 5, 12, 0#
+|Leipäteksti, painotuotteiden paperi, vaaleat taustat.
+
+|{set:cellbgcolor:#212B18}
+[.on-dark]#*Havunvihreä*# +
+[.on-dark]#DEEP PINE#
+|{set:cellbgcolor:#FFFFFF}
+[.telemetry]#HEX {hash}212B18# +
+[.telemetry]#RGB 33, 43, 24# +
+[.telemetry]#CMYK 75, 55, 85, 60#
+|Varjot, alaosiot, tummat painopinnat.
+|===
+:cellbgcolor!:
+
+=== Värit valkoisella paperilla
+
+Sähkönsininen on tarkoitettu tummille pinnoille ja aksenteiksi. Valkoisella paperilla se ei
+erotu tekstinä, joten tämän repositorion PDF-teema käyttää sitä viivoihin ja korostuksiin,
+ja tekstilinkeille tummempaa sävyä:
+
+[cols="2,2,3"]
+|===
+|{set:cellbgcolor:#007C99}
+[.on-dark]#*Sähkönsininen, painettu teksti*#
+|{set:cellbgcolor:#FFFFFF}
+[.telemetry]#HEX {hash}007C99#
+|Linkit ja korostettu teksti valkoisella taustalla. Ei kuulu alkuperäiseen brändioppaaseen.
+|===
+:cellbgcolor!:
+
+== Typografia
+
+Typography. Neljä fonttiroolia; vinoviivan jälkeen on vaihtoehtoinen fontti.
+
+=== Pääotsikot (display / headings)
+
+[.subhead]#MILITARY STENCIL / DIN STENCIL#
+
+[.display]#ÄRJY RY — ETELÄ-POHJANMAA#
+
+[.display]#ABCDEFGHIJKLMNOPQRSTUVWXYZ 1234567890#
+
+*Käyttö:* Brändiotsikot, kangasmerkit, julisteet, WWW-sivuston pääotsikot.
+
+NOTE: DIN Stencil on maksullinen fontti. Tämän repositorion PDF-teema käyttää sen sijaan
+avointa Saira Stencil One -fonttia, jolla yllä olevat näytteet on ladottu.
+
+=== Alaotsikot (sub-headings)
+
+[.subhead]#BARLOW CONDENSED BOLD#
+
+[.subhead]#SUPPORT SQUAD — DRONE-TUKI JA KALUSTOHANKINNAT#
+
+[.subhead]#ABCDEFGHIJKLMNOPQRSTUVWXYZ ÅÄÖ 1234567890#
+
+*Käyttö:* H2- ja H3-väliotsikot, esitteet, painotuotteiden nostot.
+
+=== Leipäteksti (body text — WWW & printti)
+
+[.subhead]#INTER / ROBOTO REGULAR#
+
+[.lead]
+Ärjy ry tukee drone- ja taktiikkahankintoja Etelä-Pohjanmaalla.
+Tavoitteenamme on vahvistaa paikallista valmiutta ja teknologista osaamista.
+
+*Käyttö:* Verkkosivut, uutiset, esitteet, painettu leipäteksti.
+
+=== Tekninen / telemetria (monospace)
+
+[.subhead]#JETBRAINS MONO / ROBOTO MONO#
+
+[.telemetry]#UAV_RECON // ALT: 242m AGL // 62°45'41"N 22°51'08"E // STAT: OK#
+
+*Käyttö:* Telemetriatekstit, datalaatikot, tekniset tiedot, droonit.
+
+=== Fontit tässä repositoriossa
+
+[cols="2,2,3",options="header"]
+|===
+|Rooli |PDF-teeman fontti |Lisenssi
+|Pääotsikot |Saira Stencil One |SIL Open Font License
+|Alaotsikot |Barlow Condensed |SIL Open Font License
+|Leipäteksti |Inter |SIL Open Font License
+|Tekninen |JetBrains Mono |SIL Open Font License
+|===
+:cellbgcolor!:
+
+Dockerfile asentaa fontit PDF-kuvaan tarkistussummin varmistettuina.
+
+== Käyttökohteet
+
+Applications. Esimerkit näyttävät, miten värit ja fontit yhdistetään.
+
+=== WWW-sivut (digital & web)
+
+Tumma teema: taktinen musta tausta, sähkönsiniset painikkeet ja aktiiviset linkit,
+kärpänvalkoinen leipäteksti ja telemetriarivi monospace-fontilla.
+
+[cols="1",frame=none,grid=none]
+|===
+|{set:cellbgcolor:#11161B}
+[.button]#{nbsp}TUE TOIMINTAA{nbsp}# {nbsp}{nbsp}{nbsp}{nbsp}
+[.on-dark-muted]#HOME# {nbsp}{nbsp} [.on-dark-cyan]#*ACTIVE*# {nbsp}{nbsp} [.on-dark-cyan]#*LINKS*# {nbsp}{nbsp}
+[.on-dark-muted]#CONTACT#
+|[.on-dark]#Ärjy ry tukee drone- ja taktiikkahankintoja Etelä-Pohjanmaalla.
+Tavoitteenamme on vahvistaa paikallista valmiutta ja teknologista osaamista.#
+|[.telemetry.on-dark-muted]#UAV_RECON // ALT: 242m AGL // 62°45'41"N 22°51'08"E // STAT: OK#
+|===
+:cellbgcolor!:
+
+=== Printtimedia (print media)
+
+Vaalea pohja: kärpänvalkoinen paperi, Barlow Condensed -otsikot ja Inter-leipäteksti.
+
+[cols="1",frame=none,grid=none]
+|===
+|{set:cellbgcolor:#F4F1E6}
+[.subhead]#BARLOW CONDENSED BOLD#
+|[.subhead]#SUPPORT SQUAD — DRONE-TUKI JA KALUSTOHANKINNAT#
+|Ärjy ry tukee drone- ja taktiikkahankintoja Etelä-Pohjanmaalla.
+Tavoitteenamme on vahvistaa paikallista valmiutta ja teknologista osaamista.
+|*KANGASMERKIT, ESITTEET, TARRAT*
+|===
+:cellbgcolor!:
+
+[appendix]
+== Alkuperäinen brändiopas
+
+image::{root}/img/typography.jpeg[Ärjy ry brändiopas v1.0,pdfwidth=100%]
+
+[.text-center]
+[.small]#ÄRJY RY — ETELÄ-POHJANMAA SUPPORT SQUAD // GRAAFINEN OHJEISTO v1.0 // 2026#

@@ -98,6 +98,13 @@ function(arjy_includes source visited result)
   set(${result} "${dependencies}" PARENT_SCOPE)
 endfunction()
 
+# Git version attributes for the documents; always runs, rewrites version.adoc only on change.
+set(ARJY_VERSION_FILE "${CMAKE_SOURCE_DIR}/version.adoc")
+add_custom_target(git-version
+  COMMAND "${CMAKE_COMMAND}" -DARJY_CMD=version "-DARJY_ROOT=${CMAKE_SOURCE_DIR}"
+    -P "${CMAKE_SOURCE_DIR}/cmake/arjy_tools.cmake"
+  BYPRODUCTS "${ARJY_VERSION_FILE}" VERBATIM)
+
 set(PDFS "")
 foreach(source IN LISTS SOURCES)
   get_filename_component(name "${source}" NAME_WE)
@@ -109,6 +116,7 @@ foreach(source IN LISTS SOURCES)
   add_custom_command(OUTPUT "${pdf}"
     DEPENDS ${includes} ${SHARED} ${MEETING_IMAGES}
       "${CMAKE_SOURCE_DIR}/container.conf" "${CMAKE_SOURCE_DIR}/CMakeLists.txt"
+      "${ARJY_VERSION_FILE}"
     COMMAND ${ARJY_RENDER} --failure-level ERROR
       -r asciidoctor-mathematical -r asciidoctor-diagram
       -a source-highlighter=pygments -a allow-uri-read -a mermaid
@@ -122,6 +130,7 @@ endforeach()
 add_custom_target(verify DEPENDS ${PDFS}
   COMMAND "${CMAKE_COMMAND}" -DARJY_CMD=check "-DARJY_PDFS=${PDFS}"
     -P "${CMAKE_SOURCE_DIR}/cmake/arjy_tools.cmake" VERBATIM)
+add_dependencies(verify git-version)
 add_custom_target(meeting-pdf ALL DEPENDS verify)
 add_custom_target(meetings
   COMMAND "${CMAKE_COMMAND}" -DARJY_CMD=list "-DARJY_ROOT=${CMAKE_SOURCE_DIR}"

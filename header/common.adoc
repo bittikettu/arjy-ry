@@ -17,3 +17,10 @@
 :last-update-label: Päivitetty
 :appendix-caption: Liite
 :chapter-signifier!:
+// Git version, written by the build scripts into version.adoc before rendering.
+:git-version: tuntematon
+:git-commit: tuntematon
+:git-date: tuntematon
+:git-branch: tuntematon
+include::../version.adoc[opts=optional]
+:keywords: Ärjy ry, {git-version}

@@ -39,6 +39,29 @@ class WorkflowTests(unittest.TestCase):
                        "-P", "cmake/arjy_tools.cmake", ok=False)
         self.run_cmake("-DARJY_CMD=check", "-P", "cmake/arjy_tools.cmake", ok=False)
 
+    def test_git_version_file(self):
+        version = self.root / "version.adoc"
+        def generate():
+            self.run_cmake("-DARJY_CMD=version", f"-DARJY_ROOT={self.root}",
+                           "-P", "cmake/arjy_tools.cmake")
+            return version.read_text()
+        self.assertIn(":git-version: tuntematon", generate(), "no repository")
+        (self.root / ".gitignore").write_text("version.adoc\noutput/\n")
+        git = ["git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid"]
+        for args in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "init"],
+                     ["tag", "v1.0"]):
+            subprocess.run([*git, *args], cwd=self.root, check=True)
+        text = generate()
+        self.assertIn(":git-version: v1.0\n", text)
+        self.assertRegex(text, r":git-commit: [0-9a-f]{7}\n:git-date: \d{4}-\d\d-\d\d\n")
+        before = version.stat().st_mtime_ns
+        time.sleep(1.1)
+        generate()
+        self.assertEqual(version.stat().st_mtime_ns, before, "unchanged version is not rewritten")
+        (self.root / "meetings").mkdir()
+        (self.root / "meetings/new.adoc").write_text("= New\n")
+        self.assertIn(":git-version: v1.0-dirty\n", generate(), "untracked file marks dirty")
+
     def test_select_document_by_path(self):
         launcher = shutil.which("cmake")  # any existing program; nothing is built
         out = self.run_cmake("-S", ".", "-B", "output",

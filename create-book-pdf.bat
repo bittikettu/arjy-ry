@@ -36,6 +36,7 @@ if errorlevel 1 (
     echo Building Docker image %IMAGE% 1>&2
     docker build -t "%IMAGE%" . || goto fail
 )
+call :gitversion
 if not exist build mkdir build
 if not exist build goto fail
 rem Asciidoctor expands the meeting glob inside the container.
@@ -43,6 +44,35 @@ docker run --rm --volume "%CD%:/documents:ro" --volume "%CD%/build:/output" --wo
 set "RESULT=%errorlevel%"
 popd
 exit /b %RESULT%
+:gitversion
+rem Same output as getrevision.sh: git attributes for header/common.adoc.
+set "GV=tuntematon"
+set "GC=tuntematon"
+set "GD=tuntematon"
+set "GB=tuntematon"
+git rev-parse --verify -q HEAD >nul 2>&1
+if errorlevel 1 goto gitversion_write
+for /f "delims=" %%V in ('git describe --tags --always --abbrev^=7') do set "GV=%%V"
+for /f "delims=" %%V in ('git rev-parse --short^=7 HEAD') do set "GC=%%V"
+for /f "delims=" %%V in ('git log -1 --format^=%%cs') do set "GD=%%V"
+for /f "delims=" %%V in ('git rev-parse --abbrev-ref HEAD') do set "GB=%%V"
+rem Untracked documents count as dirty: a PDF of an uncommitted file is not traceable.
+set "DIRTY="
+for /f "delims=" %%V in ('git status --porcelain') do set "DIRTY=1"
+if defined DIRTY (
+    set "GV=%GV%-dirty"
+    echo Warning: uncommitted changes, documents are marked %GV%-dirty 1>&2
+)
+:gitversion_write
+> "version.adoc.tmp" (
+    echo :git-version: %GV%
+    echo :git-commit: %GC%
+    echo :git-date: %GD%
+    echo :git-branch: %GB%
+)
+rem Rewrite only on change, so build tools do not rerender needlessly.
+fc /b "version.adoc.tmp" "version.adoc" >nul 2>&1 && del "version.adoc.tmp" || move /y "version.adoc.tmp" "version.adoc" >nul
+exit /b 0
 :usage
 echo Usage: create-book-pdf.bat [YYYY-MM-DD ^| all [YYYY] ^| path\to\document.adoc] 1>&2
 :fail

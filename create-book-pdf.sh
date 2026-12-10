@@ -36,6 +36,7 @@ if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
     echo "Building Docker image $IMAGE" >&2
     docker build -t "$IMAGE" "$ROOT"
 fi
+sh "$ROOT/getrevision.sh"
 mkdir -p build
 docker run --rm --volume "$ROOT:/documents:ro" --volume "$ROOT/build:/output" \
     --workdir /documents "$IMAGE" asciidoctor-pdf --failure-level ERROR \

@@ -7,3 +7,11 @@ include::common.adoc[]
 :sectnums!:
 :title-page:
 :title-logo-image: image:{root}/img/arjy-logo.png[pdfwidth=62%,align=center]
+// Show the git version on the cover, after the revision line if the document has one.
+// The cover prints the remark only with a revision number or date: default the date to the commit.
+ifndef::revdate[]
+:revdate: {git-date}
+endif::[]
+ifndef::revremark[]
+:revremark: git {git-version}
+endif::[]

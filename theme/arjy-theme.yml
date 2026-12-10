@@ -259,7 +259,7 @@ image:
 footer:
   height: 18mm
   padding: [6, 0, 0, 0]
-  line-height: 1
+  line-height: 1.2
   border-color: $arjy-coyote
   border-width: 0.5
   font-family: Barlow Condensed
@@ -271,7 +271,9 @@ footer:
     left:
       content: image:../img/arjy-logo-small.png[pdfwidth=11mm]
     center:
-      content: ÄRJY RY // ETELÄ-POHJANMAA SUPPORT SQUAD
+      content: |
+        ÄRJY RY // ETELÄ-POHJANMAA SUPPORT SQUAD +
+        [.git]#{git-version} // {git-date}#
     right:
       content: '*{page-number}* / {page-count}'
   verso:
@@ -293,6 +295,45 @@ role:
     font-family: JetBrains Mono
   stencil:
     font-family: Saira Stencil One
+  # Type specimens and brand samples: [.display]#ÄRJY RY#, [.subhead]#…#, [.telemetry]#…#
+  display:
+    font-family: Saira Stencil One
+    font-size: 22
+    font-color: $arjy-pine
+  subhead:
+    font-family: Barlow Condensed
+    font-style: bold
+    font-size: 15
+    font-color: $arjy-olive
+  lead:
+    font-size: 12.5
+  telemetry:
+    font-family: JetBrains Mono
+    font-size: 9.5
+    font-color: $arjy-cyan-print
+  small:
+    font-size: 8.5
+  # Text on dark surfaces (cells with cellbgcolor set to tactical black, olive or pine).
+  on-dark:
+    font-color: $arjy-cream
+  on-dark-cyan:
+    font-color: $arjy-cyan
+  on-dark-coyote:
+    font-color: $arjy-coyote
+  on-dark-muted:
+    font-color: '#8A949E'
+  button:
+    font-family: Barlow Condensed
+    font-style: bold
+    font-color: $arjy-black
+    background-color: $arjy-cyan
+    border-radius: 3
+    border-offset: 3
+  # Git version in running content.
+  git:
+    font-family: JetBrains Mono
+    font-size: 6.5
+    font-color: $arjy-coyote
   # Status roles for action tables: [.done]#Valmis# etc.
   done:
     font-color: '#3C7A2E'

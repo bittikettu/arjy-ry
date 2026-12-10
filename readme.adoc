@@ -70,6 +70,31 @@ create-book-pdf.bat booklets\opas\opas.adoc     # any single document
 sh create-book-pdf.sh 2026-12-10
 ----
 
+=== Version information
+
+Every PDF carries the git state it was rendered from, so a printed or shared copy can be
+traced back to its source:
+
+* footer of every page: `git describe` version and commit date, e.g. `saannot-v1.0 // 2026-12-10`
+* booklet cover: after the revision line, e.g. `Versio 1.0, 2026-12-10: git saannot-v1.0`
+* PDF metadata keywords
+
+Before rendering, the scripts (and the CMake build) write `version.adoc` (ignored by git) with
+`git-version`, `git-commit`, `git-date` and `git-branch`; `header/common.adoc` includes it, and
+documents may use these attributes too. Without it, the values read `tuntematon`.
+
+Uncommitted changes, including untracked documents, append `-dirty` and print a warning.
+A dirty PDF is a draft: to release a document, commit it, tag the commit and render again:
+
+[source,shell]
+----
+git tag -a saannot-v1.0 -m "Säännöt v1.0"
+create-book-pdf.bat booklets\saannot\saannot.adoc     # footer: saannot-v1.0
+----
+
+Without a tag the version is the short commit hash; commits after a tag appear as
+`<tag>-<n>-g<hash>`.
+
 PDFs are written to `build/`. Each run renders the selected sources again and returns a
 failure status if Docker or the renderer fails. Render the templates to preview the theme.
 
