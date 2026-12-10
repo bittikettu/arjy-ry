@@ -8,7 +8,7 @@
 //! 3. `Missions` a drone flies the route past the three tasks
 //! 4. `Join`     who can join, and the call to action
 //!
-//! All facts come from the website (`site/src`): the front page, Toiminta and Jäsenyys.
+//! The texts and music cues are shared with the 4K landscape version (`src/lib.rs`).
 //! Run it with `cargo run --release -p esittely -- <command>` (`--help` lists them).
 use fframes::{StaticMediaProvider, include_media_dir};
 use std::process::ExitCode;

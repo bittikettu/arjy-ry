@@ -1,6 +1,6 @@
 # Ärjy ry shorts
 
-Portrait shorts (1080x1920, 30 fps) of Ärjy ry, made in code with
+Videos of Ärjy ry (portrait shorts at 1080x1920 and landscape 4K at 3840x2160, 30 fps), made in code with
 [fframes](https://github.com/dmtrKovalenko/fframes) and rendered with Skia on the GPU (Vulkan).
 Every video shares one brand kit, so they all look like the graphical guide
 (`booklets/graafinen-ohjeisto`).
@@ -20,12 +20,16 @@ Every video shares one brand kit, so they all look like the graphical guide
 | --- | --- |
 | `palette` | the six brand colours (Sähkönsininen, Taktinen oliivi, ...) |
 | `typography` | the four font roles: Saira Stencil One, Barlow Condensed, Inter, JetBrains Mono |
-| `hud` | the drone-recon screen: background, grid, corner brackets, REC light, clock, footer; the `GLOW` filter |
+| `hud` | the drone-recon screen for either canvas: background, grid, corner brackets, REC light, clock, footer; the `GLOW` filter |
 | `radar` | radar rings, sweep and blips around a point |
 | `badge` | the official badge and the ring that bursts off it |
-| `drone` | the Autel EVO Max 4T in 3D (spinning propellers, banks and pitches with its flight) and `Route`, a flight path on screen |
+| `drone` | the Autel EVO Max 4T in 3D (`Drone::shared`, or `shared_4k` at twice the resolution), `Route`, a path on screen, and `Flight`, a smooth flight along it (leans into acceleration, banks in turns, never stops dead) |
 | `motion` | typing, ramps, easing, beats |
 | `run` | the command line: `render`, `preview`, `frame`, `strip`, `inspect`, `timeline`, `audio`, ... |
+
+`kit::PORTRAIT` (1080x1920) and `kit::LANDSCAPE` (1920x1080) are the two canvases a video
+draws on. A 4K video draws on `LANDSCAPE` and scales it 2x with the SVG `viewBox`, so type
+sizes stay the same and everything is rendered sharp at full resolution.
 
 A video's `main.rs` combines the brand media with its own and hands the video to the kit:
 
@@ -43,27 +47,36 @@ fn main() -> ExitCode {
 
 ## Videos
 
-### `esittely`: introduction (25.6 s)
+### `esittely`: introduction short (portrait, 25.6 s)
 
 A drone-recon HUD. The facts come from the website (`site/src`: front page, Toiminta,
-Jäsenyys).
+Jäsenyys). The crate's library (`src/lib.rs`) holds what every format of the introduction
+shares: all on-screen text in `copy.rs` and the music cues in `cues.rs`. Change a text there
+and both videos follow.
 
 | scene | time | content |
 | --- | --- | --- |
 | `Hook` | 0.0-3.6 s | radar, the badge locks on, ÄRJY RY is scanned in |
 | `Who` | 3.6-8.6 s | maakuntakomppanian tukiyhdistys, coordinates of Seinäjoki lock on |
 | `Missions` | 8.6-16.6 s | the drone climbs in on the hit and flies past the three tasks: Kalusto, Tapahtumat, Yhdyssiteenä |
-| `Join` | 16.6-25.6 s | who can join, the Liity jäseneksi button, the site address; the drone flies over the badge on the last hit |
+| `Join` | 16.6-25.6 s | Liity mukaan, the Liity jäseneksi button, the site address; the drone flies over the badge on the last hit |
 
 The cuts sit on the music (`arctsound-suspense-dark-647921.mp3`, 120 BPM): its pulse starts
 at 3.65 s and it hits at 8.65 s, 16.65 s and 24.65 s. The cues are the constants in
-`videos/esittely/src/video.rs`.
+`videos/esittely/src/cues.rs`.
 
 The music is not in git: Pixabay's licence allows using it in the videos but not sharing
 the file itself. Download "Suspense Dark" by arctsound from
 <https://pixabay.com/music/suspense-suspense-dark-647921/> and save it as
 `videos/esittely/media/arctsound-suspense-dark-647921.mp3` before building; the name must
 match, and `.gitignore` keeps the file out of commits.
+
+### `esittely-4k`: introduction (landscape 4K, 25.6 s)
+
+The same script, texts, music and timing as `esittely`, laid out for a wide screen like the
+website's front page: text on the left, the badge and its radar on the right. In `Missions`
+the heading stands under the corner badge and the drone flies down a column of task cards.
+It uses `esittely`'s library for the texts and cues and its `media/` folder for the music.
 
 ### A new video
 
@@ -89,6 +102,7 @@ $env:PATH = "$env:FFMPEG_DIR\bin;$env:PATH"
 ```powershell
 .\render.ps1                  # every video into out\<name>.mp4
 .\render.ps1 esittely         # one video
+.\render.ps1 esittely-4k      # the 4K landscape version (about 40 s to render)
 .\render.ps1 esittely -Draft  # half resolution, fast
 ```
 

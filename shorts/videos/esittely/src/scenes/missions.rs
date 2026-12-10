@@ -1,5 +1,6 @@
 //! 3. Missions: a drone flies the route; each task card unfolds at its waypoint.
-use crate::video::{C3, C4, XF};
+use crate::video::{ARRIVALS, C3, C4, XF};
+use esittely::copy::{MISSIONS_LABEL, MISSIONS_TITLE, TASKS};
 use fframes::{
     Duration, FFramesContext, Frame, Overlap, Rotate, Scene, Svgr, Transform,
     animation::{Easing, KeyFramesAnimation},
@@ -13,9 +14,6 @@ use kit::{
 
 /// Waypoints of the drone route; each task card hangs off one.
 const WAYPOINTS: [Pt; 3] = [(150., 550.), (150., 880.), (150., 1210.)];
-/// When the drone reaches each waypoint, in scene seconds: the downbeats at global 9.65,
-/// 11.65 and 13.65 s.
-const ARRIVALS: [f32; 3] = [1.4, 3.4, 5.4];
 const CARD_X: f32 = 230.;
 const CARD_W: f32 = 760.;
 const CARD_H: f32 = 270.;
@@ -27,14 +25,6 @@ const DRONE_SIZE: f32 = 300.;
 const DRONE_CLOSE: f32 = 3.0;
 /// Speed past the waypoints, px/s: slow enough to read the card that opens.
 const CRUISE: f32 = 140.;
-
-const TASKS: [(&str, &str, &str); 3] = [
-    // Only the Defence Forces and MPK give military training (laki vapaaehtoisesta
-    // maanpuolustuksesta), so no card may say the association trains anyone.
-    ("KALUSTO", "Drone- ja taktiikkavälineitä", "maakuntakomppanialle."),
-    ("TAPAHTUMAT", "Kuntoilua, kilpailuja,", "retkeilyä ja esitelmiä."),
-    ("YHDYSSITEENÄ", "Pidämme jäsenet yhteydessä", "toisiinsa."),
-];
 
 /// Up from below the frame (close to the camera, so large), arcing over to come down into
 /// the first waypoint already facing along the route, past the other two, out at the bottom
@@ -168,8 +158,8 @@ impl Scene for Missions {
                 // Heading beside the corner badge.
                 <g opacity={frame.animate(fframes::timeline!(at 0.35 => 0.7, animate 0.0_f32 => 1.0, Easing::EaseOut))}
                    transform={frame.animate(fframes::timeline!(at 0.35, animate Transform::translate(40, 0) => Transform::translate(0, 0), Easing::Spring { mass: 1.0, stiffness: 150.0, damping: 18.0 }))}>
-                    <text x="290" y="300" font-family={MONO} font-size="26" font-weight="700" fill={CYAN} letter-spacing="2">"// TEHTÄVÄT"</text>
-                    <text x="288" y="384" font-family={CONDENSED} font-size="92" font-weight="700" fill={CREAM}>"MITÄ TEEMME"</text>
+                    <text x="290" y="300" font-family={MONO} font-size="26" font-weight="700" fill={CYAN} letter-spacing="2">{MISSIONS_LABEL}</text>
+                    <text x="288" y="384" font-family={CONDENSED} font-size="92" font-weight="700" fill={CREAM}>{MISSIONS_TITLE}</text>
                 </g>
 
                 // Planned route (dashed) and the flown part (solid).

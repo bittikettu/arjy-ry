@@ -20,7 +20,8 @@ pub type Pt = (f32, f32);
 const MODEL: &[u8] = include_bytes!("../../assets/evo_max_4t.glb");
 const PROPS: [&str; 4] = ["Prop_FL", "Prop_FR", "Prop_RL", "Prop_RR"];
 const LEDS: [&str; 4] = ["LED_FL", "LED_FR", "LED_RL", "LED_RR"];
-/// Size of the rendered square image, px.
+/// Size of the rendered square image, px, for 1080p output ([`Drone::shared`]); a 4K video
+/// renders twice as large ([`Drone::shared_4k`]).
 const RENDER_PX: u32 = 768;
 /// The camera looks down at the drone from this angle above the horizon, degrees.
 const VIEW_ELEVATION: f32 = 58.;
@@ -64,13 +65,20 @@ impl std::fmt::Debug for Drone {
 }
 
 impl Drone {
-    /// The drone, loaded and lit once for the whole program.
+    /// The drone, loaded and lit once for the whole program, rendered for 1080p output.
     pub fn shared() -> &'static Drone {
         static DRONE: OnceLock<Drone> = OnceLock::new();
-        DRONE.get_or_init(Drone::new)
+        DRONE.get_or_init(|| Drone::new(RENDER_PX))
     }
 
-    fn new() -> Self {
+    /// The same drone rendered at twice the resolution, for a video whose SVG units are
+    /// scaled 2x into the frame (4K).
+    pub fn shared_4k() -> &'static Drone {
+        static DRONE: OnceLock<Drone> = OnceLock::new();
+        DRONE.get_or_init(|| Drone::new(2 * RENDER_PX))
+    }
+
+    fn new(px: u32) -> Self {
         let mut scene = Scene::new().environment(Environment::studio().intensity(0.55));
         let model = Model::from_gltf(&with_scene_nodes(MODEL)).expect("assets/evo_max_4t.glb is a valid glTF file");
         let instance = model.add_to(&mut scene, None);
@@ -96,7 +104,7 @@ impl Drone {
         scene.add(fframes::three_d::Node::light(Light::sun(Rgb::WHITE, 2.4, vec3(1.2, 4.0, 2.0))));
         scene.add(fframes::three_d::Node::light(Light::directional(Rgb::hex(0x00d2ff), 2.2, vec3(-1.5, 0.6, -2.0))));
 
-        let renderer = Renderer::new(RENDER_PX, RENDER_PX)
+        let renderer = Renderer::new(px, px)
             .tone_mapping(ToneMapping::Aces)
             .exposure(1.05)
             .bloom(Bloom { strength: 0.6, ..Bloom::default() });

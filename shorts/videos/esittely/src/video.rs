@@ -1,26 +1,11 @@
 use crate::scenes::{Hook, Join, Missions, Who};
 use fframes::{
-    AudioMap, AudioTimestamp::Second, AudioTrack, Color, Duration, FFramesContext, FadeCurve,
-    Frame, Scene, Scenes, Svgr, Video,
+    AudioMap, Color, Duration, FFramesContext, Frame, Scene, Scenes, Svgr, Video,
     animation::{Easing, KeyFramesAnimation},
 };
 use kit::{badge, hud::Hud, motion, radar};
 
-/// Cue of each scene on the global clock: the moment its cross-fade has finished.
-/// The music (120 BPM, 2 s bars, downbeats at 0.65 + 2k s) sets them: its pulse starts at
-/// 3.65 s and it hits hard at 8.65 s, 16.65 s and 24.65 s (measured from the file's loudness).
-pub const C2: f32 = 3.65;
-pub const C3: f32 = 8.65;
-pub const C4: f32 = 16.65;
-/// The music's last hit used, one second before the end: the badge bursts once more.
-pub const FINAL_HIT: f32 = 24.65;
-pub const END: f32 = 25.65;
-/// The first beat of the music and the beat length, for small things that pulse with it.
-const BEAT0: f32 = 0.65;
-const BEAT: f32 = 0.5;
-const MUSIC: &str = "arctsound-suspense-dark-647921.mp3";
-/// Length of the cross-fade into scenes 2-4. Inside those scenes the cue is at `XF`.
-pub const XF: f32 = 0.4;
+pub use esittely::cues::*;
 
 pub struct Esittely {
     hook: Hook,
@@ -76,7 +61,7 @@ impl Esittely {
             who: Who::default(),
             missions: Missions::new(),
             join: Join::new(),
-            hud: Hud::new("UAV_RECON // ÄRJY RY // STAT: OK"),
+            hud: Hud::new(esittely::copy::FOOTER, kit::PORTRAIT),
             logo_x,
             logo_y,
             logo_size,
@@ -121,10 +106,7 @@ impl Video for Esittely {
     }
 
     fn audio(&self) -> AudioMap<'_> {
-        AudioMap::from([AudioTrack::new(MUSIC, Second(0.)..Second(END))
-            .gain_db(-1.)
-            .fade_out(1.5)
-            .fade_curve(FadeCurve::EqualPower)])
+        music()
     }
 
     fn define_scenes(&self) -> Scenes<'_> {

@@ -27,6 +27,20 @@ pub use runner::run;
 // Fonts register by family name (see `typography`), the logo as `badge::LOGO`.
 include_media_dir!(pub struct BrandMedia, "kit/media");
 
+/// The space a video's SVG is drawn in, in units. The encoded frame can be larger: a 4K
+/// landscape video draws on [`LANDSCAPE`] and scales it to 3840x2160 with the SVG
+/// `viewBox`, so type sizes and the HUD stay the same in both formats.
+#[derive(Debug, Clone, Copy)]
+pub struct Canvas {
+    pub width: f32,
+    pub height: f32,
+}
+
+/// A short: portrait 1080x1920.
+pub const PORTRAIT: Canvas = Canvas { width: 1080., height: 1920. };
+/// A landscape video: 1920x1080 units (render it at 3840x2160 for 4K).
+pub const LANDSCAPE: Canvas = Canvas { width: 1920., height: 1080. };
+
 /// Shorts are portrait 1080x1920 at 30 fps.
 pub const WIDTH: usize = 1080;
 pub const HEIGHT: usize = 1920;

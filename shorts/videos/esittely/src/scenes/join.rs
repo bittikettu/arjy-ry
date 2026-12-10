@@ -1,5 +1,6 @@
 //! 4. Join: who can join, the button and the site address; a last flash on the final hit.
-use crate::video::{C4, END, FINAL_HIT, XF};
+use crate::video::{C4, END, JOIN_HIT as HIT, XF};
+use esittely::copy::{BUTTON, JOIN_TITLE, URL};
 use fframes::{
     Duration, FFramesContext, Frame, Overlap, Scale, Scene, Svgr, Transform,
     animation::Easing,
@@ -24,11 +25,9 @@ pub struct Join {
 
 const TITLE_SIZE: usize = 116;
 const TITLE_GAP: f32 = 34.;
-const URL: &str = "bittikettu.github.io/arjy-ry";
-/// The sheen crosses the button on these downbeats (scene seconds).
-const SHEENS: [f32; 3] = [2.4, 4.4, FINAL_HIT - C4 + XF];
-/// The final hit in scene seconds: the drone is over the badge then.
-const HIT: f32 = FINAL_HIT - C4 + XF;
+/// The sheen crosses the button on these downbeats (scene seconds); the last is the final hit,
+/// when the drone is over the badge.
+const SHEENS: [f32; 3] = [2.4, 4.4, HIT];
 
 impl Join {
     pub fn new() -> Self {
@@ -48,7 +47,7 @@ impl Join {
             return *w;
         }
         let f = font(STENCIL, TITLE_SIZE, 400);
-        match (frame.text_width(ctx, f, "LIITY"), frame.text_width(ctx, f, "MUKAAN")) {
+        match (frame.text_width(ctx, f, JOIN_TITLE.0), frame.text_width(ctx, f, JOIN_TITLE.1)) {
             (Some(a), Some(b)) => *self.widths.get_or_init(|| (a as f32, b as f32)),
             _ => (300., 420.),
         }
@@ -94,11 +93,11 @@ impl Scene for Join {
 
                 <g opacity={frame.animate(fframes::timeline!(at 0.65 => 0.9, animate 0.0_f32 => 1.0, Easing::EaseOut))}
                    transform={frame.animate(fframes::timeline!(at 0.65, animate Transform::translate(-90, 0) => Transform::translate(0, 0), Easing::Spring { mass: 1.0, stiffness: 180.0, damping: 20.0 }))}>
-                    <text x={left_x} y="1110" font-family={STENCIL} font-size={TITLE_SIZE} font-weight="400" fill={CREAM}>"LIITY"</text>
+                    <text x={left_x} y="1110" font-family={STENCIL} font-size={TITLE_SIZE} font-weight="400" fill={CREAM}>{JOIN_TITLE.0}</text>
                 </g>
                 <g opacity={frame.animate(fframes::timeline!(at 0.75 => 1.0, animate 0.0_f32 => 1.0, Easing::EaseOut))}
                    transform={frame.animate(fframes::timeline!(at 0.75, animate Transform::translate(90, 0) => Transform::translate(0, 0), Easing::Spring { mass: 1.0, stiffness: 180.0, damping: 20.0 }))}>
-                    <text x={right_x} y="1110" font-family={STENCIL} font-size={TITLE_SIZE} font-weight="400" fill={CYAN}>"MUKAAN"</text>
+                    <text x={right_x} y="1110" font-family={STENCIL} font-size={TITLE_SIZE} font-weight="400" fill={CYAN}>{JOIN_TITLE.1}</text>
                 </g>
 
 /*                <g opacity={frame.animate(fframes::timeline!(at 1.2 => 1.5, animate 0.0_f32 => 0.9, Easing::EaseOut))}
@@ -119,7 +118,7 @@ impl Scene for Join {
                     <g clip-path="url(#button)">
                         <rect x={sheen_x} y="1300" width="200" height="116" fill="url(#sheen)" />
                     </g>
-                    <text x="540" y="1378" font-family={CONDENSED} font-size="62" font-weight="700" fill={BLACK} text-anchor="middle" letter-spacing="3">"LIITY JÄSENEKSI"</text>
+                    <text x="540" y="1378" font-family={CONDENSED} font-size="62" font-weight="700" fill={BLACK} text-anchor="middle" letter-spacing="3">{BUTTON}</text>
                 </g>
 
                 <text x={CX - mono_width(URL, 32.) / 2.} y="1490" font-family={MONO} font-size="32" font-weight="500" fill={TAN}>{url_typed}</text>

@@ -929,6 +929,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "esittely-4k"
+version = "0.1.0"
+dependencies = [
+ "esittely",
+ "fframes",
+ "kit",
+]
+
+[[package]]
 name = "euclid"
 version = "0.22.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"

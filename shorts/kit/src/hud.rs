@@ -9,9 +9,9 @@
 //!     {self.hud.overlay(t, rec)}
 //! </svg>)
 //! ```
+use crate::Canvas;
 use crate::palette::{BLACK, CREAM, CYAN, GRID, OLIVE, TAN};
 use crate::typography::MONO;
-use crate::{HEIGHT, WIDTH};
 use fframes::Svgr;
 
 /// A soft cyan glow, defined by [`Hud::background`]: `filter={GLOW}` on a shape behind the
@@ -22,7 +22,10 @@ pub const GLOW: &str = "url(#glow)";
 const GRID_STEP: usize = 90;
 
 pub struct Hud {
+    canvas: Canvas,
     grid: String,
+    /// The four corner brackets.
+    corners: String,
     footer: &'static str,
 }
 
@@ -33,16 +36,23 @@ impl std::fmt::Debug for Hud {
 }
 
 impl Hud {
-    /// `footer` is the telemetry line at the bottom, e.g. `"UAV_RECON // ÄRJY RY // STAT: OK"`.
-    pub fn new(footer: &'static str) -> Self {
+    /// `footer` is the telemetry line at the bottom, e.g. `"UAV_RECON // ÄRJY RY // STAT: OK"`,
+    /// and `canvas` the video's drawing space ([`crate::PORTRAIT`] or [`crate::LANDSCAPE`]).
+    pub fn new(footer: &'static str, canvas: Canvas) -> Self {
+        let (w, h) = (canvas.width as usize, canvas.height as usize);
         let mut grid = String::new();
-        for x in (0..=WIDTH).step_by(GRID_STEP) {
-            grid += &format!("M{x} 0V{HEIGHT}");
+        for x in (0..=w).step_by(GRID_STEP) {
+            grid += &format!("M{x} 0V{h}");
         }
-        for y in (0..=HEIGHT).step_by(GRID_STEP) {
-            grid += &format!("M0 {y}H{WIDTH}");
+        for y in (0..=h).step_by(GRID_STEP) {
+            grid += &format!("M0 {y}H{w}");
         }
-        Self { grid, footer }
+        // Brackets 80 units long, 48 in from each corner.
+        let corners = format!(
+            "M48 128V48H128M{} 48H{}V128M{} {}V{}H{}M128 {}H48V{}",
+            w - 128, w - 48, w - 48, h - 128, h - 48, w - 128, h - 48, h - 128
+        );
+        Self { canvas, grid, corners, footer }
     }
 
     /// Background and shared `<defs>` (the [`GLOW`] filter). Draw it first.
@@ -58,9 +68,9 @@ impl Hud {
                         <feGaussianBlur stdDeviation="14" />
                     </filter>
                 </defs>
-                <rect width="1080" height="1920" fill={BLACK} />
+                <rect width={self.canvas.width} height={self.canvas.height} fill={BLACK} />
                 <path d={self.grid.as_str()} stroke={GRID} stroke-width="1.5" />
-                <rect width="1080" height="1920" fill="url(#vignette)" />
+                <rect width={self.canvas.width} height={self.canvas.height} fill="url(#vignette)" />
             </g>
         )
     }
@@ -70,13 +80,15 @@ impl Hud {
     pub fn overlay(&self, t: f32, rec: bool) -> Svgr<'_> {
         let rec = if rec { 1. } else { 0.25 };
         let clock = format!("T+{:02}:{:04.1}", (t / 60.) as u32, t % 60.);
+        let Canvas { width: w, height: h } = self.canvas;
+        // The footer sits a sixteenth of the height above the bottom edge.
         fframes::svgr!(
             <g>
-                <path d="M48 128V48H128M952 48H1032V128M1032 1792V1872H952M128 1872H48V1792" fill="none" stroke={OLIVE} stroke-width="4" />
+                <path d={self.corners.as_str()} fill="none" stroke={OLIVE} stroke-width="4" />
                 <circle cx="96" cy="148" r="9" fill={CYAN} opacity={rec} />
                 <text x="118" y="158" font-family={MONO} font-size="28" font-weight="700" fill={CREAM} fill-opacity="0.7" letter-spacing="2">"REC"</text>
-                <text x="984" y="158" font-family={MONO} font-size="28" font-weight="500" fill={CREAM} fill-opacity="0.7" text-anchor="end">{clock}</text>
-                <text x="540" y="1800" font-family={MONO} font-size="24" font-weight="500" fill={TAN} fill-opacity="0.7" text-anchor="middle" letter-spacing="2">{self.footer}</text>
+                <text x={w - 96.} y="158" font-family={MONO} font-size="28" font-weight="500" fill={CREAM} fill-opacity="0.7" text-anchor="end">{clock}</text>
+                <text x={w / 2.} y={h - h / 16.} font-family={MONO} font-size="24" font-weight="500" fill={TAN} fill-opacity="0.7" text-anchor="middle" letter-spacing="2">{self.footer}</text>
             </g>
         )
     }

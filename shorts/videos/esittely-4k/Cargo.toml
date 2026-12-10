@@ -1,0 +1,11 @@
+[package]
+name = "esittely-4k"
+version = "0.1.0"
+edition.workspace = true
+publish.workspace = true
+description = "Ärjy ry introduction, 4K landscape"
+
+[dependencies]
+esittely = { path = "../esittely" }
+kit.workspace = true
+fframes.workspace = true

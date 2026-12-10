@@ -1,5 +1,6 @@
 //! 2. Who: Etelä-Pohjanmaan maakuntakomppanian tukiyhdistys, home in Seinäjoki.
 use crate::video::{C2, C3, XF};
+use esittely::copy::{AREA, COORDS, HOME, WHO_LABEL as LABEL, WHO_LINES as LINES, scrambled_coords};
 use fframes::{
     Duration, FFramesContext, Frame, Overlap, Scene, Svgr, Transform, animation::Easing,
 };
@@ -17,15 +18,6 @@ pub struct Who {
     size: OnceLock<usize>,
 }
 
-const LINES: [(&str, &str); 3] = [
-    ("Etelä-Pohjanmaan", CREAM),
-    ("maakuntakomppanian", CYAN),
-    ("tukiyhdistys", CREAM),
-];
-const COORDS: &str = "62°47'N 22°50'E";
-const HOME: &str = "KOTIPAIKKA: SEINÄJOKI";
-const AREA: &str = "TOIMINTA-ALUE: ETELÄ-POHJANMAA, POHJANMAA";
-const LABEL: &str = "// KUKA OLEMME";
 const TEXT_X: f32 = 120.;
 /// The coordinates settle at this scene second; the brackets then close on them.
 const LOCK_AT: f32 = 2.25;
@@ -44,27 +36,6 @@ impl Who {
             }
         }
     }
-}
-
-/// The coordinates scrambling, then settling digit by digit, left to right.
-fn scrambled(t: f32, frame_index: usize) -> String {
-    let mut digit = 0;
-    COORDS
-        .chars()
-        .map(|c| {
-            if !c.is_ascii_digit() {
-                return c;
-            }
-            let settle = 1.55 + digit as f32 * 0.08;
-            digit += 1;
-            if t >= settle {
-                c
-            } else {
-                let seed = (frame_index / 2) as u32 * 31 + digit as u32 * 17;
-                char::from(b'0' + (seed.wrapping_mul(2654435761) >> 13) as u8 % 10)
-            }
-        })
-        .collect()
 }
 
 impl Scene for Who {
@@ -122,7 +93,7 @@ impl Scene for Who {
                 <text x={TEXT_X} y={top - size - 28.} font-family={MONO} font-size="30" font-weight="700" fill={CYAN} letter-spacing="2">{typed(LABEL, t, 0.45, 30.)}</text>
                 {lines}
                 <g opacity={ramp(t, 1.25, 0.25)}>
-                    <text x={TEXT_X} y={coords_y} font-family={MONO} font-size="54" font-weight="700" fill={CREAM}>{scrambled(t, frame.index)}</text>
+                    <text x={TEXT_X} y={coords_y} font-family={MONO} font-size="54" font-weight="700" fill={CREAM}>{scrambled_coords(t, frame.index)}</text>
                     <path d={brackets} fill="none" stroke={lock_color} stroke-width="4" opacity={ramp(t, 1.9, 0.3)} />
                 </g>
                 <text x={TEXT_X} y={coords_y + 100.} font-family={MONO} font-size="30" font-weight="500" fill={TAN}>{typed(HOME, t, 2.45, 34.)}</text>
