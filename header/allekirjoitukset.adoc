@@ -1,0 +1,41 @@
+// Signature block of meeting minutes; hidden while the document is an agenda.
+// Names come from :tarkastaja1: and :tarkastaja2:. A change here shows in every set of
+// minutes rendered after it, so change the layout only, never the wording of the record.
+ifndef::esityslista[]
+== Allekirjoitukset
+
+[cols="1,1",frame=none,grid=none]
+|===
+a|{nbsp}
+
+{nbsp}
+
++++______________________________+++ +
+Puheenjohtaja
+a|{nbsp}
+
+{nbsp}
+
++++______________________________+++ +
+Sihteeri
+
+a|{nbsp}
+
+{nbsp}
+
+Pöytäkirja tarkastettu ja hyväksytty
+
++++______________________________+++ +
+{tarkastaja1} +
+Pöytäkirjantarkastaja
+a|{nbsp}
+
+{nbsp}
+
+{nbsp}
+
++++______________________________+++ +
+{tarkastaja2} +
+Pöytäkirjantarkastaja
+|===
+endif::[]

@@ -1,51 +1,76 @@
-= Hallituksen kokous N/YYYY — pöytäkirja
+= Hallituksen kokous N/YYYY — {asiakirja}
 :root: ../..
+// Esityslista: pidä seuraava rivi. Pöytäkirja: poista se.
+:esityslista:
 include::{root}/header/minutes_header.adoc[]
 :docdate: YYYY-MM-DD
+// Pöytäkirjantarkastajat: nimet tulevat § 3:een ja allekirjoituksiin.
+:tarkastaja1: Etunimi Sukunimi
+:tarkastaja2: Etunimi Sukunimi
 
-// Kopioi tämä tiedosto: meetings/YYYY/YYYY-MM-DD_<kokous>.adoc
-// (esim. meetings/2026/2026-12-10_hallitus.adoc). Pidä :root: muodossa ../..
-// Merkitse käsittelemättä jäänyt asia: Ei käsitelty.
+// Tallenna: meetings/YYYY/YYYY-MM-DD_<kokous>.adoc. Lähetä esityslista kokouskutsun
+// mukana vähintään 3 vuorokautta ennen kokousta (säännöt 9 §).
+// Päätettävä asia: selostus, sitten Esitys:: ja ehdotettu Päätös::. Kokouksessa sihteeri
+// korjaa päätöksen, jos se poikkeaa esityksestä. Tiedoksi merkittävä asia ilman esitystä.
+// Jätä tyhjä rivi jokaisen otsikon eteen. Käsittelemättä jäänyt asia: Ei käsitelty.
 
 [cols="1h,4",frame=none,grid=rows]
 |===
-|Aika |pp.kk.vvvv klo hh.mm–hh.mm
+|Aika |pp.kk.vvvv klo hh.mm
 |Paikka |
+ifndef::esityslista[]
 |Läsnä |Etunimi Sukunimi (puheenjohtaja), Etunimi Sukunimi (sihteeri),
 |Poissa |
+endif::[]
 |===
 
 == 1 § Kokouksen avaus
 
-Puheenjohtaja avasi kokouksen klo hh.mm.
+ifdef::esityslista[Puheenjohtaja avaa kokouksen.]
+ifndef::esityslista[Puheenjohtaja avasi kokouksen klo hh.mm.]
 
 == 2 § Kokouksen laillisuus ja päätösvaltaisuus
 
-Todettiin kokous laillisesti koolle kutsutuksi ja päätösvaltaiseksi.
+Kokouksesta on ilmoitettava jäsenille vähintään kolme vuorokautta ennen kokousta. Kokous on
+päätösvaltainen, kun vähintään puolet jäsenistä, puheenjohtaja tai varapuheenjohtaja mukaan
+luettuna, on läsnä (säännöt 9 §).
+
+[#paatos-{docdate}-01]
+Esitys:: Todetaan kokous laillisesti koolle kutsutuksi ja päätösvaltaiseksi.
+Päätös:: Todettiin kokous laillisesti koolle kutsutuksi ja päätösvaltaiseksi.
 
 == 3 § Pöytäkirjantarkastajien valinta
 
-Pöytäkirjantarkastajiksi valittiin ... ja ...
+[#paatos-{docdate}-02]
+Esitys:: Valitaan pöytäkirjantarkastajiksi {tarkastaja1} ja {tarkastaja2}.
+Päätös:: Valittiin pöytäkirjantarkastajiksi {tarkastaja1} ja {tarkastaja2}.
 
 == 4 § Esityslistan hyväksyminen
 
-Hyväksyttiin esityslista kokouksen työjärjestykseksi.
+[#paatos-{docdate}-03]
+Esitys:: Hyväksytään esityslista kokouksen työjärjestykseksi.
+Päätös:: Hyväksyttiin esityslista kokouksen työjärjestykseksi.
 
 == 5 § Edellisen kokouksen pöytäkirja ja avoimet toimenpiteet
 
-// Käy läpi edellisen pöytäkirjan Toimenpiteet-taulukko ja päivitä tilat.
-// Erota aiemmat päätökset tämän kokouksen päätöksistä päivämäärällä tai linkillä.
+// Luettele edellisen pöytäkirjan toimenpiteet, joiden tila ei ole Valmis, ja vie ne
+// päivitettyinä tämän kokouksen Toimenpiteet-taulukkoon.
+
+[#paatos-{docdate}-04]
+Esitys:: Merkitään toimenpiteiden tilanne tiedoksi.
+Päätös:: Merkittiin toimenpiteiden tilanne tiedoksi.
 
 == 6 § Talous
 
-// Tilin saldo, laskut, avustukset ja lahjoitukset.
+// Selostus: tilin saldo, laskut, avustukset ja lahjoitukset.
 
-[[paatos-YYYY-MM-DD-01]]
-*Päätös:* ...
+[#paatos-{docdate}-05]
+Esitys:: ...
+Päätös:: ...
 
 == 7 § Hankinnat
 
-// Drone- ja kalustohankinnat: kohde, hinta, toimittaja, vastaanottaja.
+// Esitettävät hankinnat: kohde, hinta, toimittaja, vastaanottaja.
 
 [cols="3,1,2,2",options="header"]
 |===
@@ -53,20 +78,32 @@ Hyväksyttiin esityslista kokouksen työjärjestykseksi.
 | | | |
 |===
 
-*Päätös:* ...
+[#paatos-{docdate}-06]
+Esitys:: ...
+Päätös:: ...
 
 == 8 § Jäsenasiat
+
+// Jäsenhakemukset ja erot. Hallitus hyväksyy jäsenet (säännöt 4 § ja 10 §).
+
+[#paatos-{docdate}-07]
+Esitys:: ...
+Päätös:: ...
 
 == 9 § Muut asiat
 
 == 10 § Seuraava kokous
 
-Seuraava kokous pidetään pp.kk.vvvv klo hh.mm, paikka.
+[#paatos-{docdate}-08]
+Esitys:: Pidetään seuraava kokous pp.kk.vvvv klo hh.mm, paikka.
+Päätös:: Seuraava kokous pidetään pp.kk.vvvv klo hh.mm, paikka.
 
 == 11 § Kokouksen päättäminen
 
-Puheenjohtaja päätti kokouksen klo hh.mm.
+ifdef::esityslista[Puheenjohtaja päättää kokouksen.]
+ifndef::esityslista[Puheenjohtaja päätti kokouksen klo hh.mm.]
 
+ifndef::esityslista[]
 == Toimenpiteet
 
 // Yksi vastuuhenkilö ja määräpäivä per rivi. Tilat: [.open]#Avoin#,
@@ -76,41 +113,9 @@ Puheenjohtaja päätti kokouksen klo hh.mm.
 |Toimenpide |Vastuuhenkilö |Määräpäivä |Tila
 | | | |[.open]#Avoin#
 |===
+endif::[]
 
-== Allekirjoitukset
-
-[cols="1,1",frame=none,grid=none]
-|===
-a|{nbsp}
-
-{nbsp}
-
-+++______________________________+++ +
-Puheenjohtaja
-a|{nbsp}
-
-{nbsp}
-
-+++______________________________+++ +
-Sihteeri
-
-a|{nbsp}
-
-{nbsp}
-
-Pöytäkirja tarkastettu ja hyväksytty
-
-+++______________________________+++ +
-Pöytäkirjantarkastaja
-a|{nbsp}
-
-{nbsp}
-
-{nbsp}
-
-+++______________________________+++ +
-Pöytäkirjantarkastaja
-|===
+include::{root}/header/allekirjoitukset.adoc[]
 
 [appendix]
 == Liitteet

@@ -1,4 +1,7 @@
-// Meeting minutes: include after the title line and :root:.
+// Meeting agendas and minutes: include after the title line, :root: and, for an agenda,
+// :esityslista:. {asiakirja} names the document in the title: esityslista or pöytäkirja.
 include::common.adoc[]
 :doctype: article
 :pdf-theme: arjy-minutes
+ifdef::esityslista[:asiakirja: esityslista]
+ifndef::esityslista[:asiakirja: pöytäkirja]

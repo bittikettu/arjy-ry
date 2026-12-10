@@ -29,7 +29,8 @@ Every document sets `:root:` to the path from its folder to the repository root 
 - Lists: `*` bullets, `.` numbered steps (only for real sequences), `Termi::` term lists.
 - Emphasis: `*bold*` for a defined term or decision label, `_italic_` rarely.
 - Links: `https://example.fi[teksti]`, `mailto:{arjy-email}[{arjy-email}]`, site-internal
-  `link:/sivu/[teksti]`, cross-reference `<<anchor>>` with anchors `[[paatos-2027-01-14-01]]`.
+  `link:/sivu/[teksti]`, cross-reference `<<anchor>>` with anchors `[#paatos-{docdate}-01]` (use `[#id]`, not `[[id]]`, when the id contains an
+  attribute).
 - Comments: `//` line, `////` block. Use them for instructions to the next editor.
 - Conditionals: `ifdef::attr[]` … `endif::[]`, `ifndef::attr[]`. They may sit inside lists and
   paragraphs, because they are processed before parsing.
