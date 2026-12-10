@@ -1,0 +1,13 @@
+---
+layout: layouts/page.njk
+title: Säännöt
+lead: Ärjy ry:n säännöt. Sama teksti on ladattavissa PDF-kirjasena.
+description: Ärjy ry:n säännöt.
+pdf: /julkaisut/saannot.pdf
+---
+:toc:
+:toc-title: Luvut
+:toclevels: 1
+
+// Single source: the text comes from the PDF booklet (booklets/saannot/saannot.adoc).
+include::../../../booklets/saannot/saannot.adoc[tag=saannot]

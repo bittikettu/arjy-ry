@@ -1,0 +1,78 @@
+---
+layout: layouts/base.njk
+title: Etusivu
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__inner">
+    <div class="hero__text">
+      <div class="masthead">
+        <h1 id="hero-title" class="masthead__title">Ärjy ry</h1>
+        <p class="masthead__squad">{{ site.squad }}</p>
+        <p class="masthead__role">Etelä-Pohjanmaan maakuntakomppanian tukiyhdistys</p>
+      </div>
+      <p class="lead">Tuemme maakuntajoukkojen koulutusta ja kalustohankintoja Etelä-Pohjanmaalla ja Pohjanmaalla.
+        Tavoitteenamme on vahvistaa paikallista valmiutta ja teknologista osaamista.</p>
+      <p class="actions">
+        <a class="button" href="/jasenyys/">Liity jäseneksi</a>
+        <a class="button button--ghost" href="/toiminta/">Tutustu toimintaan</a>
+      </p>
+    </div>
+    <div class="reticle">
+      <img src="/assets/img/arjy-logo-640.webp" srcset="/assets/img/arjy-logo-320.webp 320w, /assets/img/arjy-logo-640.webp 640w"
+        sizes="(min-width: 60rem) 22rem, 16rem" width="640" height="640"
+        alt="Ärjy ry:n tunnus: kypäräpäinen kärppä hiekkasäkkien takana, taustalla tutkanäyttö ja droonit.">
+    </div>
+  </div>
+  <p class="telemetry hero__telemetry">KOTIPAIKKA: SEINÄJOKI // 62°47'N 22°50'E // TOIMINTA-ALUE: ETELÄ-POHJANMAA, POHJANMAA</p>
+</section>
+
+<section class="section" aria-labelledby="mita-teemme">
+  <div class="section__inner">
+    <h2 id="mita-teemme">Mitä teemme</h2>
+    <div class="tasks">
+      <div class="task">
+        <h3>Kalusto</h3>
+        <p>Hankimme maakuntakomppanian koulutusta palvelevaa kalustoa, erityisesti drone- ja taktiikkavälineitä.</p>
+      </div>
+      <div class="task">
+        <h3>Koulutus</h3>
+        <p>Järjestämme ja tuemme vapaaehtoista maanpuolustuskoulutusta sekä kuntoilu-, kilpailu- ja retkeilytoimintaa.</p>
+      </div>
+      <div class="task">
+        <h3>Yhdyssiteenä</h3>
+        <p>Pidämme jäsenet yhteydessä toisiinsa ja kerromme, miten reserviläinen voi toimia maanpuolustuksen hyväksi.</p>
+      </div>
+    </div>
+    <p><a href="/toiminta/">Lue lisää toiminnasta</a></p>
+  </div>
+</section>
+
+{%- if collections.uutiset.length %}
+<section class="section" aria-labelledby="ajankohtaista">
+  <div class="section__inner">
+    <h2 id="ajankohtaista">Ajankohtaista</h2>
+    <ul class="news-list">
+      {%- for post in collections.uutiset.slice(0, 3) %}
+      <li>
+        <time class="telemetry" datetime="{{ post.date | isoDate }}">{{ post.date | pvm }}</time>
+        <a href="{{ post.url }}">{{ post.data.title }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p><a href="/ajankohtaista/">Kaikki uutiset</a></p>
+  </div>
+</section>
+{%- endif %}
+
+<section class="band" aria-labelledby="liity">
+  <div class="band__inner">
+    <div>
+      <h2 id="liity">Liity mukaan</h2>
+      <p>Jäseneksi pääsee jokainen vähintään 15-vuotias Suomen kansalainen. Yritykset ja yhteisöt voivat tukea yhdistystä kannattajajäseninä.</p>
+    </div>
+    <p class="actions">
+      <a class="button" href="/jasenyys/">Liity jäseneksi</a>
+      <a class="button button--ghost" href="/tue/">Tue toimintaa</a>
+    </p>
+  </div>
+</section>

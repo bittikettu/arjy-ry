@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {%- set pageTitle = site.name + " – " + site.squad if page.url == "/" else title + " – " + site.name %}
+  {%- set pageDescription = description or site.description %}
+  <title>{{ pageTitle }}</title>
+  <meta name="description" content="{{ pageDescription }}">
+  <meta name="theme-color" content="#11161B">
+  <link rel="icon" href="/assets/img/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/saira-stencil-one-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/site.css">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fi_FI">
+  <meta property="og:site_name" content="{{ site.name }}">
+  <meta property="og:title" content="{{ pageTitle }}">
+  <meta property="og:description" content="{{ pageDescription }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  <meta property="og:image" content="{{ site.url }}/assets/img/og-image.jpg">
+</head>
+<body>
+  <a class="skip-link" href="#sisalto">Siirry sisältöön</a>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand" href="/" {% if page.url == "/" %}aria-current="page"{% endif %}>
+        <img src="/assets/img/arjy-logo-128.webp" width="48" height="48" alt="">
+        <span class="brand__name">Ärjy ry</span>
+      </a>
+      <nav class="site-nav" aria-label="Päävalikko">
+        <ul>
+          {%- for item in nav %}
+          <li><a href="{{ item.url }}" {% if page.url.startsWith(item.url) %}aria-current="page"{% endif %}>{{ item.title }}</a></li>
+          {%- endfor %}
+        </ul>
+      </nav>
+      <a class="button site-header__cta" href="/tue/" {% if page.url == "/tue/" %}aria-current="page"{% endif %}>Tue toimintaa</a>
+    </div>
+  </header>
+
+  <main id="sisalto">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__id">
+        <img src="/assets/img/arjy-logo-128.webp" width="64" height="64" alt="">
+        <div>
+          <p class="site-footer__name">{{ site.name }}</p>
+          <p>{{ site.squad }}<br>Kotipaikka {{ site.home }}</p>
+        </div>
+      </div>
+      <ul class="site-footer__links">
+        {%- for item in nav %}
+        <li><a href="{{ item.url }}">{{ item.title }}</a></li>
+        {%- endfor %}
+        <li><a href="/tue/">Tue toimintaa</a></li>
+        <li><a href="/julkaisut/graafinen-ohjeisto.pdf">Graafinen ohjeisto (PDF)</a></li>
+      </ul>
+    </div>
+    <p class="telemetry site-footer__build">ÄRJY RY // {{ site.squad | upper }} // {{ build.version }} // {{ build.date }}</p>
+  </footer>
+</body>
+</html>

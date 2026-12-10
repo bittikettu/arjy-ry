@@ -1,0 +1,9 @@
+---
+layout: layouts/page.njk
+title: Sivua ei löytynyt
+permalink: /404.html
+---
+
+Osoitteessa ei ole sivua. Se on voinut siirtyä tai osoitteessa on kirjoitusvirhe.
+
+link:/[Siirry etusivulle]

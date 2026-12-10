@@ -3,6 +3,8 @@ name: PDF
 # Renders all booklets and minutes with the repository's own tooling
 # (Dockerfile + create-book-pdf.sh). PDFs are uploaded as a workflow artifact;
 # pushing a tag (e.g. saannot-v1.0) also publishes them on a GitHub release.
+# The website (site/) is built with the booklet PDFs and, from main, deployed
+# to GitHub Pages. Meeting minutes are never published on the website.
 on:
   push:
     branches: [main]
@@ -86,6 +88,62 @@ jobs:
           name: arjy-pdf-${{ steps.version.outputs.version }}
           path: build/*.pdf
           if-no-files-found: error
+
+  site:
+    needs: render
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # git describe gives the version in the site footer, as in the PDFs.
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: site/package-lock.json
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: arjy-pdf-*
+          merge-multiple: true
+          path: build
+
+      - name: Configure Pages
+        id: pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Build site
+        working-directory: site
+        env:
+          # Pages base path (/arjy-ry, or empty with a custom domain); pull requests use the repository name.
+          PATH_PREFIX: ${{ github.event_name == 'pull_request' && format('/{0}', github.event.repository.name) || steps.pages.outputs.base_path }}
+        run: |
+          npm ci
+          npx @11ty/eleventy --pathprefix="$PATH_PREFIX/"
+          test -f _site/julkaisut/saannot.pdf
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request'
+        with:
+          path: site/_site
+
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    needs: [test, site]
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
 
   release:
     if: startsWith(github.ref, 'refs/tags/')

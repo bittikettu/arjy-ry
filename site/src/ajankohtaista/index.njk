@@ -1,0 +1,17 @@
+---
+layout: layouts/page.njk
+title: Ajankohtaista
+description: Ärjy ry:n uutiset ja tiedotteet.
+---
+{%- if collections.uutiset.length %}
+<ul class="news-list">
+  {%- for post in collections.uutiset %}
+  <li>
+    <time class="telemetry" datetime="{{ post.date | isoDate }}">{{ post.date | pvm }}</time>
+    <a href="{{ post.url }}">{{ post.data.title }}</a>
+  </li>
+  {%- endfor %}
+</ul>
+{%- else %}
+<p>Ei vielä uutisia.</p>
+{%- endif %}

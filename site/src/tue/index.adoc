@@ -1,0 +1,29 @@
+---
+layout: layouts/page.njk
+title: Tue toimintaa
+lead: Tuellasi hankimme kalustoa ja järjestämme koulutusta Etelä-Pohjanmaan maakuntajoukoille.
+description: Näin voit tukea Ärjy ry:tä kannattajajäsenenä, yhteistyökumppanina tai lahjoittajana.
+---
+
+////
+Ylläpitäjälle: julkinen rahankeräys (esim. tilinumero ja lahjoituspyyntö tällä sivulla)
+vaatii rahankeräyslain mukaisen luvan tai pienkeräysilmoituksen poliisille.
+Lisää lahjoitustili sivulle vasta, kun lupa-asia on hoidettu.
+////
+
+== Kannattajajäsenyys
+
+Kannattaja- tai lahjoittajajäseneksi voi liittyä yksityinen henkilö, yritys tai muu yhteisö.
+Kannattajajäsenmaksu tukee suoraan yhdistyksen toimintaa. link:/jasenyys/[Lue jäsenyydestä].
+
+== Yhteistyö yritysten kanssa
+
+Teemme yhteistyötä yritysten ja yhteisöjen kanssa kalustohankinnoissa ja tapahtumissa.
+Jos yrityksesi haluaa tukea maakuntakomppanian koulutusta, ota yhteyttä johtokuntaan.
+
+== Lahjoitukset ja testamentit
+
+Yhdistys voi ottaa vastaan lahjoituksia, avustuksia ja testamentteja. Kerromme mielellämme,
+miten tuki käytetään. Sovi lahjoituksesta johtokunnan kanssa.
+
+link:/yhteystiedot/[Yhteystiedot]

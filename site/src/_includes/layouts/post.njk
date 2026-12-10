@@ -1,0 +1,13 @@
+---
+layout: layouts/base.njk
+---
+<article class="page">
+  <header class="page-header">
+    <p class="telemetry"><time datetime="{{ page.date | isoDate }}">{{ page.date | pvm }}</time></p>
+    <h1>{{ title }}</h1>
+  </header>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+  <p class="page-back"><a href="/ajankohtaista/">Kaikki uutiset</a></p>
+</article>

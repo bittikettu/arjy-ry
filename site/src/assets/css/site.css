@@ -1,0 +1,307 @@
+/* Ärjy ry website. Colours and type follow the brand guide (img/typography.jpeg,
+   booklets/graafinen-ohjeisto): the "WWW-sivut" application is the dark theme —
+   tactical black background, electric cyan buttons and active links, warm cream text,
+   stencil display headings, Barlow Condensed sub-headings, JetBrains Mono telemetry. */
+
+@font-face { font-family: "Inter"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; font-style: italic; font-display: swap; src: url("../fonts/inter-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/inter-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-style: normal; font-display: swap; src: url("../fonts/barlow-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/barlow-condensed-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Saira Stencil One"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/saira-stencil-one-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; font-style: normal; font-display: swap; src: url("../fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; font-style: normal; font-display: swap; src: url("../fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); }
+
+:root {
+  /* Brand palette (Brändiopas v1.0). */
+  --cyan: #00D2FF;      /* Sähkönsininen: accents, buttons, links */
+  --olive: #4A5833;     /* Taktinen oliivi: brand surfaces */
+  --coyote: #B89C6A;    /* Kojootinruskea: secondary text */
+  --black: #11161B;     /* Taktinen musta: background */
+  --cream: #F4F1E6;     /* Kärpänvalkoinen: body text */
+  --pine: #212B18;      /* Havunvihreä: lower sections */
+  /* Derived shades, as in the guide's panels. */
+  --panel: #161D23;
+  --line: #2C3741;
+  --muted: #8A949E;
+
+  --font-display: "Saira Stencil One", "Barlow Condensed", Impact, sans-serif;
+  --font-heading: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Inter", Roboto, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Roboto Mono", ui-monospace, monospace;
+
+  --measure: 68ch;
+  --wide: 72rem;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--cream);
+  font: 400 1.0625rem/1.65 var(--font-body);
+  text-rendering: optimizeLegibility;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main { flex: 1; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+a { color: var(--cyan); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 2px; }
+
+h1, h2, h3, h4 { margin: 0; font-weight: 700; line-height: 1.1; }
+
+h1 { font: 400 clamp(2.4rem, 6vw, 3.6rem)/1 var(--font-display); text-transform: uppercase; letter-spacing: 0.01em; }
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h3 { font-family: var(--font-heading); font-size: 1.35rem; text-transform: uppercase; letter-spacing: 0.02em; color: var(--coyote); }
+
+h4 { font-family: var(--font-heading); font-size: 1.15rem; }
+
+p { margin: 0; }
+
+.lead { font-size: 1.2rem; line-height: 1.55; max-width: 60ch; }
+
+.telemetry { font-family: var(--font-mono); font-size: 0.8rem; letter-spacing: 0.02em; color: var(--muted); }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -4rem; z-index: 10;
+  padding: 0.5rem 1rem; background: var(--cyan); color: var(--black); font-weight: 600;
+}
+.skip-link:focus { top: 1rem; }
+
+/* Buttons: the guide's "TUE TOIMINTAA" button — cyan with a soft glow. */
+.button {
+  display: inline-block;
+  padding: 0.55rem 1.15rem 0.5rem;
+  border: 2px solid var(--cyan);
+  border-radius: 6px;
+  background: var(--cyan);
+  color: var(--black);
+  font: 700 1.1rem/1.2 var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 0 18px rgba(0, 210, 255, 0.35);
+}
+.button:hover { background: #5DE3FF; border-color: #5DE3FF; }
+.button--ghost { background: transparent; color: var(--cyan); box-shadow: none; }
+.button--ghost:hover { background: rgba(0, 210, 255, 0.1); border-color: var(--cyan); }
+
+.actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+/* Header */
+.site-header { border-bottom: 1px solid var(--line); background: var(--black); }
+.site-header__inner {
+  max-width: var(--wide); margin: 0 auto; padding: 0.75rem var(--gutter);
+  display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 0.6rem; color: var(--cream); text-decoration: none; }
+.brand__name { font: 400 1.5rem/1 var(--font-display); text-transform: uppercase; color: var(--cyan); }
+.site-nav { margin-left: auto; }
+.site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.25rem 1.4rem; }
+.site-nav a {
+  font: 600 1.05rem/1 var(--font-heading); text-transform: uppercase; letter-spacing: 0.05em;
+  color: #C9CED3; text-decoration: none; padding: 0.4rem 0; display: inline-block;
+  border-bottom: 2px solid transparent;
+}
+.site-nav a:hover { color: var(--cyan); }
+.site-nav a[aria-current="page"] { color: var(--cyan); border-bottom-color: var(--cyan); }
+.site-header__cta { font-size: 1rem; }
+
+@media (max-width: 52rem) {
+  .site-nav { order: 3; margin-left: 0; width: 100%; }
+  .site-header__cta { margin-left: auto; }
+}
+
+/* Hero: the brand guide's masthead — stencil title in a double olive/cyan frame
+   with HUD corner brackets, and the patch inside a targeting reticle. */
+.hero {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  background:
+    linear-gradient(to bottom, rgba(17, 22, 27, 0) 40%, var(--black) 100%),
+    repeating-linear-gradient(0deg, rgba(138, 148, 158, 0.07) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgba(138, 148, 158, 0.07) 0 1px, transparent 1px 48px);
+}
+.hero__inner {
+  max-width: var(--wide); margin: 0 auto;
+  padding: clamp(2.5rem, 7vw, 5rem) var(--gutter) 2rem;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem 3.5rem; align-items: center;
+}
+.hero__text { display: grid; gap: 1.75rem; justify-items: start; }
+
+.masthead {
+  position: relative;
+  padding: 1.5rem clamp(1.25rem, 3vw, 2.25rem) 1.4rem;
+  border: 3px solid var(--olive);
+  box-shadow: inset 0 0 0 3px var(--black), inset 0 0 0 5px var(--cyan);
+  background: rgba(17, 22, 27, 0.85);
+}
+.masthead::before, .masthead::after {
+  content: ""; position: absolute; width: 1.1rem; height: 1.1rem; border: 2px solid var(--muted);
+}
+.masthead::before { top: -0.9rem; left: -0.9rem; border-right: 0; border-bottom: 0; }
+.masthead::after { bottom: -0.9rem; right: -0.9rem; border-left: 0; border-top: 0; }
+
+.masthead__title {
+  font-size: clamp(3.6rem, 13vw, 7.5rem);
+  line-height: 0.92;
+  color: var(--cyan);
+  text-shadow: 0 0 28px rgba(0, 210, 255, 0.25);
+}
+.masthead__squad {
+  margin-top: 0.4rem;
+  font: 700 clamp(1.4rem, 3.6vw, 2.4rem)/1.05 var(--font-heading);
+  text-transform: uppercase; letter-spacing: 0.01em; color: var(--coyote);
+}
+.masthead__role {
+  margin-top: 0.9rem; padding-top: 0.75rem; border-top: 1px solid var(--line);
+  font: 600 clamp(1.05rem, 2vw, 1.3rem)/1.2 var(--font-heading);
+  text-transform: uppercase; letter-spacing: 0.03em;
+}
+
+.reticle {
+  position: relative; width: clamp(14rem, 30vw, 22rem); aspect-ratio: 1; padding: 1.4rem;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--line), var(--line)) center / 1px 100% no-repeat,
+    linear-gradient(var(--line), var(--line)) center / 100% 1px no-repeat;
+}
+.reticle::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  border: 1px solid var(--line);
+  box-shadow: 0 0 0 0.6rem var(--black), 0 0 0 calc(0.6rem + 1px) rgba(0, 210, 255, 0.35);
+}
+.reticle img { position: relative; width: 100%; filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.6)); }
+
+.hero__telemetry {
+  max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter) 1.75rem;
+}
+
+@media (max-width: 52rem) {
+  .hero__inner { grid-template-columns: 1fr; }
+  .reticle { grid-row: 1; justify-self: center; width: 13rem; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .reticle::before { animation: sweep 1.2s ease-out 0.2s both; }
+  @keyframes sweep { from { box-shadow: 0 0 0 0.6rem var(--black), 0 0 0 calc(2.5rem) rgba(0, 210, 255, 0); } }
+}
+
+/* Front page sections */
+.section__inner { max-width: var(--wide); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) 0; display: grid; gap: 1.5rem; justify-items: start; }
+.section__inner > h2 { width: 100%; }
+
+.tasks { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; width: 100%; }
+.task { border-left: 3px solid var(--olive); padding: 0.1rem 0 0.1rem 1.1rem; display: grid; gap: 0.5rem; align-content: start; }
+.task p { color: #D9D6CC; max-width: 40ch; }
+
+.news-list { list-style: none; margin: 0; padding: 0; width: 100%; max-width: var(--measure); }
+.news-list li { display: grid; grid-template-columns: 11rem 1fr; gap: 0.25rem 1rem; padding: 0.75rem 0; border-bottom: 1px solid var(--line); align-items: baseline; }
+.news-list a { font-weight: 600; }
+@media (max-width: 36rem) { .news-list li { grid-template-columns: 1fr; } }
+
+.band { margin-top: clamp(3rem, 7vw, 5rem); background: var(--pine); border-top: 3px solid var(--olive); }
+.band__inner {
+  max-width: var(--wide); margin: 0 auto; padding: 2.5rem var(--gutter);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 3rem;
+}
+.band h2 { border: 0; padding: 0; margin-bottom: 0.5rem; }
+.band p { max-width: 56ch; }
+
+/* Content pages */
+.page { max-width: var(--wide); margin: 0 auto; padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) clamp(3rem, 7vw, 5rem); }
+.page-header { display: grid; gap: 1rem; justify-items: start; max-width: var(--measure); padding-bottom: 2rem; margin-bottom: 2rem; border-bottom: 3px solid var(--olive); }
+.page-header .lead { color: #D9D6CC; }
+.page-back { margin-top: 3rem; }
+
+.prose { max-width: var(--measure); }
+.prose > * + *, .prose :is(.sectionbody, .sect1, .sect2, .sect3) > * + * { margin-top: 1.1rem; }
+.prose h2, .prose .sect1 { margin-top: 2.75rem; }
+.prose h3, .prose .sect2 { margin-top: 2rem; }
+.prose > :first-child, .prose .sect1:first-child { margin-top: 0; }
+.prose h2 + *, .prose h3 + * { margin-top: 0.9rem; }
+.prose ul, .prose ol { padding-left: 1.4rem; margin: 0; }
+.prose li + li { margin-top: 0.4rem; }
+.prose li::marker { color: var(--coyote); }
+.prose strong { color: #fff; }
+.prose code { font-family: var(--font-mono); font-size: 0.9em; background: var(--panel); padding: 0.1em 0.35em; border-radius: 3px; }
+
+/* Description lists (Term:: text), e.g. the membership types. */
+.prose .dlist dl { margin: 0; }
+.prose .dlist dt { margin-top: 1rem; font: 700 1.2rem/1.3 var(--font-heading); text-transform: uppercase; letter-spacing: 0.03em; color: var(--coyote); }
+.prose .dlist dd { margin: 0.3rem 0 0; padding-bottom: 1rem; border-bottom: 1px solid var(--line); }
+
+/* Tables, as in the PDF theme: olive head, coyote rules. */
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+.prose td p { margin: 0; }
+.prose th {
+  background: var(--olive); color: var(--cream); text-align: left;
+  font: 700 1.05rem/1.2 var(--font-heading); text-transform: uppercase; letter-spacing: 0.03em;
+  padding: 0.6rem 0.75rem; border-bottom: 2px solid var(--coyote);
+}
+.prose td { padding: 0.65rem 0.75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose td:first-child { font-weight: 600; white-space: nowrap; }
+@media (max-width: 36rem) { .prose td:first-child { white-space: normal; } }
+
+.facts { display: grid; grid-template-columns: max-content 1fr; gap: 0.6rem 2rem; margin: 0 0 2rem; }
+.facts dt { font: 700 1.05rem/1.6 var(--font-heading); text-transform: uppercase; letter-spacing: 0.04em; color: var(--coyote); }
+.facts dd { margin: 0; }
+@media (max-width: 36rem) { .facts { grid-template-columns: 1fr; gap: 0.15rem; } .facts dd + dt { margin-top: 0.8rem; } }
+
+/* Asciidoctor output (säännöt) */
+.prose .sect2 h3 { color: var(--cyan); font-family: var(--font-mono); font-size: 1rem; letter-spacing: 0; }
+.prose .anchor { float: left; margin-left: -1.1em; width: 1.1em; text-decoration: none; opacity: 0; }
+.prose .anchor::before { content: "#"; color: var(--muted); }
+.prose h2:hover .anchor, .prose h3:hover .anchor, .prose .anchor:focus { opacity: 1; }
+.prose #toc { padding: 1.1rem 1.4rem; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.prose #toctitle { font: 700 1.15rem/1.2 var(--font-heading); text-transform: uppercase; letter-spacing: 0.04em; color: var(--coyote); margin-bottom: 0.6rem; }
+.prose #toc ul { list-style: none; padding: 0; }
+.prose #toc li + li { margin-top: 0.25rem; }
+.prose .admonitionblock td.icon { padding-right: 1rem; vertical-align: top; }
+.prose .admonitionblock .title { font: 700 1rem/1.4 var(--font-heading); text-transform: uppercase; color: var(--coyote); }
+.prose .admonitionblock { border-left: 3px solid var(--coyote); padding-left: 1rem; }
+
+/* Inline roles shared with the PDF theme: [.cyan]#…#, [.olive]#…# and so on. */
+.cyan { color: var(--cyan); }
+.olive { color: #8FA163; }
+.coyote { color: var(--coyote); }
+.mono { font-family: var(--font-mono); }
+.stencil { font-family: var(--font-display); }
+
+/* Footer */
+.site-footer { background: var(--pine); border-top: 3px solid var(--olive); margin-top: auto; }
+.band + .site-footer, main:has(> .band:last-child) + .site-footer { border-top-color: var(--line); border-top-width: 1px; }
+.site-footer__inner {
+  max-width: var(--wide); margin: 0 auto; padding: 2.5rem var(--gutter) 1.5rem;
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2rem;
+}
+.site-footer__id { display: flex; gap: 1rem; align-items: center; }
+.site-footer__id p { color: #C9C6BC; font-size: 0.95rem; line-height: 1.5; }
+.site-footer__id .site-footer__name { font: 400 1.4rem/1 var(--font-display); text-transform: uppercase; color: var(--cream); margin-bottom: 0.3rem; }
+.site-footer__links { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 2.5rem; }
+.site-footer__links li { padding: 0.2rem 0; }
+.site-footer__links a { color: var(--cream); text-decoration: none; font-size: 0.95rem; }
+.site-footer__links a:hover { color: var(--cyan); text-decoration: underline; }
+.site-footer__build { max-width: var(--wide); margin: 0 auto; padding: 1rem var(--gutter) 1.5rem; border-top: 1px solid rgba(138, 148, 158, 0.2); overflow-wrap: anywhere; }

@@ -1,0 +1,17 @@
+---
+layout: layouts/base.njk
+---
+<article class="page">
+  <header class="page-header">
+    <h1>{{ title }}</h1>
+    {%- if lead %}
+    <p class="lead">{{ lead }}</p>
+    {%- endif %}
+    {%- if pdf %}
+    <p><a class="button button--ghost" href="{{ pdf }}">Lataa PDF</a></p>
+    {%- endif %}
+  </header>
+  <div class="prose">
+    {{ content | safe }}
+  </div>
+</article>

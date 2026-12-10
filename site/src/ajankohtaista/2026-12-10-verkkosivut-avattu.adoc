@@ -1,0 +1,10 @@
+---
+layout: layouts/post.njk
+title: Verkkosivut avattu
+description: Ärjy ry:n verkkosivut on avattu.
+---
+
+Ärjy ry:n verkkosivut on avattu. Sivuilta löydät yhdistyksen link:/toiminta/[toiminnan],
+link:/jasenyys/[jäsenyyden] ja link:/saannot/[säännöt].
+
+Julkaisemme tällä sivulla yhdistyksen uutiset ja tiedotteet.

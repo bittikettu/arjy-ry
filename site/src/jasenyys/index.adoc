@@ -1,0 +1,49 @@
+---
+layout: layouts/page.njk
+title: Jäsenyys
+lead: Jäseneksi pääsee jokainen vähintään 15-vuotias Suomen kansalainen. Yksityiset henkilöt, yritykset ja yhteisöt voivat tukea yhdistystä kannattajajäseninä.
+description: Ärjy ry:n jäsenlajit, jäsenmaksu ja ohjeet jäseneksi liittymiseen.
+---
+
+== Jäsenlajit
+
+Varsinainen jäsen::
+Vähintään 15-vuotias Suomen kansalainen. Äänioikeus yhdistyksen kokouksissa.
+
+Nuorisojäsen::
+15–26-vuotias, joka opiskelee, palvelee Puolustusvoimissa tai on vastaavassa elämäntilanteessa.
+Äänioikeus yhdistyksen kokouksissa. Jäsenyys muuttuu varsinaiseksi sen vuoden lopussa,
+jona täytät 26 vuotta.
+
+Kannattaja- tai lahjoittajajäsen::
+Yksityinen henkilö, yritys tai muu yhteisö. Läsnäolo- ja puheoikeus kokouksissa, ei äänioikeutta.
+
+Yhdistyksen kokous voi kutsua kunniajäseneksi henkilön, joka on huomattavasti edistänyt yhdistyksen tarkoitusta.
+
+== Jäsenmaksu
+
+Jäsenmaksu maksetaan vuosittain. Vuosikokous päättää sen suuruuden jäsenlajeittain.
+
+== Näin liityt
+
+. Valitse jäsenlaji.
+ifdef::site-membership-form[]
+. Täytä link:{site-membership-form}[jäsenhakemus] ja kerro siinä jäsenlajisi.
+endif::[]
+ifndef::site-membership-form[]
+ifdef::site-email[]
+. Lähetä hakemus sähköpostilla osoitteeseen mailto:{site-email}[{site-email}] ja kerro siinä jäsenlajisi.
+endif::[]
+ifndef::site-email[]
+. Lähetä hakemus johtokunnalle ja kerro siinä jäsenlajisi. Yhteystiedot löydät link:/yhteystiedot/[yhteystiedot-sivulta].
+endif::[]
+endif::[]
+. Johtokunta käsittelee hakemuksesi ja ilmoittaa päätöksestä.
+. Maksa jäsenmaksu, kun saat laskun.
+
+== Eroaminen
+
+Ilmoita erosta johtokunnalle tai sen puheenjohtajalle kirjallisesti; sähköposti riittää.
+Jäsenyys päättyy sen kalenterivuoden lopussa, jona ilmoitit erosta.
+
+Jäsenyyden ehdot ovat link:/saannot/[sääntöjen] 4–7 §:ssä.

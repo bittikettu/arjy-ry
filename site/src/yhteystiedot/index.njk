@@ -1,0 +1,34 @@
+---
+layout: layouts/page.njk
+title: Yhteystiedot
+description: Ärjy ry:n yhteystiedot.
+---
+<dl class="facts">
+  <dt>Yhdistys</dt>
+  <dd>{{ site.name }} – {{ site.squad }}</dd>
+  <dt>Kotipaikka</dt>
+  <dd>{{ site.home }}</dd>
+  {%- if site.email %}
+  <dt>Sähköposti</dt>
+  <dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd>
+  {%- endif %}
+  {%- if site.businessId %}
+  <dt>Y-tunnus</dt>
+  <dd class="telemetry">{{ site.businessId }}</dd>
+  {%- endif %}
+  {%- if site.registerNumber %}
+  <dt>Yhdistysrekisteri</dt>
+  <dd class="telemetry">{{ site.registerNumber }}</dd>
+  {%- endif %}
+  {%- for link in site.social %}
+  <dt>{{ link.name }}</dt>
+  <dd><a href="{{ link.url }}">{{ link.url }}</a></dd>
+  {%- endfor %}
+</dl>
+{%- if not site.email %}
+<p>Johtokunnan sähköpostiosoite julkaistaan tällä sivulla.</p>
+{%- endif %}
+
+<h2>Johtokunta</h2>
+<p>Johtokunta hoitaa yhdistyksen asioita, hyväksyy uudet jäsenet ja vastaa yhteistyöstä.
+  Vuosikokous valitsee johtokunnan vuosittain helmi–maaliskuussa.</p>

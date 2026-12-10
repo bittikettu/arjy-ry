@@ -14,6 +14,7 @@ rewritten when the tooling changes.
 |header/ |Shared document attributes, included by every document.
 |theme/ |Asciidoctor PDF themes: `arjy` (booklets), `arjy-minutes`, `arjy-compact` (no page break per chapter).
 |img/ |Brand sources (`logo.jpeg`, `typography.jpeg`) and the derived transparent logos used in PDFs.
+|site/ |The website (GitHub Pages); see <<Website>>.
 |===
 
 == Brand
@@ -104,7 +105,8 @@ failure status if Docker or the renderer fails. Render the templates to preview 
 (_Actions → PDF → Run workflow_). It runs the tests, builds the Docker image from the
 `Dockerfile` (cached between runs) and renders every booklet in `booklets/` and all minutes in
 `meetings/` with `create-book-pdf.sh`. The PDFs are uploaded as the artifact
-`arjy-pdf-<version>`; the run summary lists them with the version they carry.
+`arjy-pdf-<version>`; the run summary lists them with the version they carry. The `site` job builds
+the website with the booklet PDFs, and on `main` the `deploy` job publishes it to GitHub Pages.
 
 Pushing a tag renders the PDFs at that tag and attaches them to a GitHub release:
 
@@ -134,6 +136,39 @@ path to an `.adoc` file. Use `-DARJY_FORCE_DOCKER=ON` to select Docker explicitl
 The build tracks sources, local includes, themes, headers and images, and checks each output
 for a PDF signature. That is a basic file check, not a layout check: inspect the PDF before
 distributing it.
+
+== Website
+
+`site/` is the association's website, built with https://www.11ty.dev/[Eleventy] and published
+on GitHub Pages. It uses the same brand as the PDFs: the dark "WWW-sivut" theme of the brand guide,
+with the brand fonts self-hosted from npm (`@fontsource`), so pages make no requests to font services.
+
+[cols="1m,3"]
+|===
+|site/src/ |Pages in AsciiDoc (`.adoc`, converted with Asciidoctor.js), like the booklets. Pages that list
+data (front page, news list, contacts) are Nunjucks (`.njk`). Markdown (`.md`) also works.
+|site/src/ajankohtaista/ |News, one file each, named `YYYY-MM-DD-<slug>.adoc` with `layout: layouts/post.njk`.
+|site/src/_data/site.js |Contact details, business ID and membership form link. Empty values are left out of the pages.
+In AsciiDoc pages each value is an attribute: `email` is `{site-email}`, `membershipForm` is
+`{site-membership-form}`; an empty value is unset, so `ifdef::site-email[]` tests it.
+|site/src/assets/css/site.css |The website theme. Inline roles match the PDF theme (`[.cyan]#…#` and so on).
+|site/src/assets/img/ |Web images derived from `img/arjy-logo.png` by `site/scripts/make-images.py`.
+|===
+
+The rules page includes the text of `booklets/saannot/saannot.adoc` between its `tag::saannot[]`
+comments, so the website and the PDF come from one source. Booklet PDFs in `build/` are published
+under `/julkaisut/`; meeting minutes are never published on the website.
+
+[source,shell]
+----
+cd site
+npm install
+npm start          # preview at http://localhost:8080, rebuilds on save
+----
+
+The workflow builds the site with the PDFs it rendered and deploys it from `main`. The footer shows
+the `git describe` version, as the PDFs do. Pages must use *GitHub Actions* as its source
+(_Settings → Pages → Build and deployment_).
 
 == Check the tooling
 

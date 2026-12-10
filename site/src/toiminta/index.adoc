@@ -1,0 +1,36 @@
+---
+layout: layouts/page.njk
+title: Toiminta
+lead: Ärjy ry on Etelä-Pohjanmaan maakuntakomppanian tukiyhdistys. Tuemme maakuntajoukkojen toimintaa ja toimimme jäsentemme yhdyssiteenä.
+description: Ärjy ry tukee Etelä-Pohjanmaan maakuntajoukkojen koulutusta ja kalustohankintoja sekä vahvistaa maanpuolustustahtoa.
+---
+
+== Kalusto
+
+Tuemme drone- ja taktiikkahankintoja Etelä-Pohjanmaalla. Hankimme maakuntakomppanian
+koulutusta palvelevaa kalustoa, jotta paikallinen valmius ja teknologinen osaaminen vahvistuvat.
+
+== Koulutus ja tapahtumat
+
+Järjestämme vapaaehtoista maanpuolustuskoulutusta ja muuta maanpuolustusedellytyksiä
+vahvistavaa toimintaa. Lisäksi järjestämme kokouksia, opiskelu-, esitelmä- ja juhlatilaisuuksia
+sekä kuntoilu-, kilpailu- ja retkeilytoimintaa.
+
+== Reserviläisten yhdyssiteenä
+
+Ohjaamme ja tuemme jäseniämme reserviläisinä ja kerromme, miten vapaaehtoisen
+maanpuolustustyön hyväksi voi toimia.
+
+== Toiminta-alue
+
+Yhdistyksen kotipaikka on {site-home}. Toimimme Etelä-Pohjanmaalla ja Pohjanmaalla.
+
+== Hallinto
+
+Yhdistystä johtaa johtokunta, johon kuuluu puheenjohtaja ja 3–10 jäsentä.
+Vuosikokous valitsee johtokunnan vuosittain helmi–maaliskuussa.
+
+Valtuuskunta neuvoo johtokuntaa varainhankinnassa ja yhteiskuntasuhteissa.
+Sen jäsenet kutsuu johtokunta, eikä heidän tarvitse olla yhdistyksen jäseniä.
+
+Tarkemmin yhdistyksen toiminnasta kerrotaan link:/saannot/[säännöissä].

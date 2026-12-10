@@ -6,6 +6,8 @@ include::{root}/header/booklet_header.adoc[]
 :pdf-theme: arjy-compact
 :toclevels: 1
 
+// The website (site/src/saannot/index.adoc) includes the text between these tags.
+// tag::saannot[]
 == Yhdistyksen nimi, kotipaikka ja toiminta-alue
 
 === 1 §
@@ -142,3 +144,4 @@ Päätös yhdistyksen purkamisesta on tehtävä yhdistyksen kokouksessa vähint�
 
 === 23 §
 Yhdistyksen purkautuessa käytetään yhdistyksen varat yhdistyksen tarkoituksen edistämiseen luovuttamalla ne soveltuvalle yhdistyksen toiminta-alueen maanpuolustustahtoa ja vapaaehtoista maanpuolustustyötä tukevalle taholle purkamisesta päättävän jälkimmäisen kokouksen määräämällä tavalla. Yhdistyksen tullessa lakkautetuksi käytetään sen varat samaan tarkoitukseen.
+// end::saannot[]
